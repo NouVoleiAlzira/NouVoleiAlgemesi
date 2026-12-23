@@ -1,0 +1,10 @@
+{
+  "equipos": [
+    {
+      "nombre": "Nou Volei Alzira Infantil",
+      "nombrePdf": "NOU VOLEI ALZIRA",
+      "categoria": "Infantil",
+      "pdfUrl": "https://ejemplo.org/calendario.pdf"
+    }
+  ]
+}
