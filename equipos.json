@@ -1,7 +1,9 @@
 {
+  "club": "Nou Vòlei Alzira",
+  "hora": 8,
   "equipos": [
     {
-      "nombre": "Nou Volei Alzira Infantil",
+      "nombre": "Nou Vòlei Alzira Infantil",
       "nombrePdf": "NOU VOLEI ALZIRA",
       "categoria": "Infantil",
       "pdfUrl": "https://ejemplo.org/calendario.pdf"

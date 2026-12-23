@@ -3,472 +3,401 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1B2A4A">
-<title>Partidos del club</title>
-<meta name="description" content="Partidos y resultados de los equipos del club, con los PDF de la federación.">
+<meta name="theme-color" content="#0D1B45">
+<title>Partidos y clasificación del club</title>
+<meta name="description" content="Partidos, resultados y clasificación de los equipos del club.">
 <style>
-:root{--bg:#1B2A4A;--card:#243761;--txt:#EEF2FA;--txt2:#AFBCDA;--ok:#7BE0AB;--mal:#FF9AA5;--acento:#F5A623;--borde:rgba(238,242,250,.14)}
+:root{color-scheme:dark;--bg:#0D1B45;--card:#132662;--txt:#E9EEFA;--txt2:#A9B6DA;--ok:#7BE0AB;--mal:#FF9AA5;--aviso:#FFD866;--acento:#F5A623;--borde:rgba(233,238,250,.13)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{min-height:100vh}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--borde);padding:12px 16px}
-.barra{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-h1{font-size:20px;margin:0;flex:1;min-width:160px}
-nav{display:flex;gap:6px}
+.barra{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto}
+h1{font-size:19px;margin:0;flex:1;text-align:center}
 button,.btn{font:inherit;color:var(--txt);background:var(--card);border:1px solid var(--borde);border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-block}
-button.primario{background:var(--acento);color:#1B2A4A;border-color:transparent;font-weight:700}
+button.primario{background:var(--acento);color:#0D1B45;border-color:transparent;font-weight:700}
 button.peligro{color:var(--mal)}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
-select,input,textarea{font:inherit;color:var(--txt);background:#1A2847;border:1px solid var(--borde);border-radius:8px;padding:8px 10px;width:100%}
-label{display:block;font-size:13px;color:var(--txt2);margin:10px 0 4px}
-main{max-width:720px;margin:0 auto;padding:16px}
+select,input,textarea{font:inherit;color:var(--txt);background:#0A1638;border:1px solid var(--borde);border-radius:10px;padding:10px 12px;width:100%}
+select{font-weight:600}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:320px}
+main{max-width:720px;margin:0 auto;padding:14px 16px 28px}
 .card{background:var(--card);border:1px solid var(--borde);border-radius:14px;padding:14px;margin-bottom:14px}
 .et{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--txt2);margin:0 0 10px}
-.fila{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--borde)}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1}
+.tabs button[aria-selected="true"]{background:var(--acento);color:#0D1B45;border-color:transparent;font-weight:700}
+.fila{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--borde)}
 .fila:first-child{border-top:0}
 .fecha{font-size:14px;color:var(--txt2);line-height:1.3}
 .fecha b{display:block;color:var(--txt);font-size:16px}
 .rival{font-weight:700;line-height:1.2}
 .rival small{display:block;font-weight:400;color:var(--txt2);font-size:13px;margin-top:2px}
-.pill{font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(238,242,250,.1);white-space:nowrap}
+.sets{display:block;font-weight:400;color:var(--txt2);font-size:12px;margin-top:2px}
+.pill{font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(233,238,250,.1);white-space:nowrap}
 .pill.g{color:var(--ok);background:rgba(123,224,171,.15)}
 .pill.p{color:var(--mal);background:rgba(255,154,165,.14)}
+.prox .cuando{font-size:17px;font-weight:700}
+.prox .sub{font-size:14px;color:var(--txt2);margin-top:2px}
+.duelo{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin:12px 0;font-weight:700}
+.duelo .vs{color:var(--txt2);font-size:14px}
+.lugar{text-align:center;font-size:15px;color:var(--txt);display:block}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 4px;text-align:center;border-top:1px solid var(--borde)}
+th{font-size:12px;color:var(--txt2);font-weight:600}
+td.n,th.n{text-align:left}
+tr.yo td{background:rgba(245,166,35,.15);font-weight:800}
+td.pt{font-weight:800}
+.leyenda{font-size:12px;color:var(--txt2);margin-top:8px}
 .vacio{color:var(--txt2);text-align:center;padding:10px;margin:0}
-.acciones{display:flex;gap:6px;flex-wrap:wrap}
-.pdf{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--borde)}
-.pdf:first-child{border-top:0}
-.pdf .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-.pdf .u{font-size:12px;color:var(--txt2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pdf .txt{flex:1;min-width:0}
-.fila2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.aviso{font-size:13px;color:var(--txt2);margin-top:8px}
-dialog{background:var(--card);color:var(--txt);border:1px solid var(--borde);border-radius:14px;padding:18px;width:min(560px,94vw)}
-dialog::backdrop{background:rgba(0,0,0,.55)}
-dialog h2{margin:0 0 6px;font-size:18px}
-.dlg-pie{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}
-.err{color:var(--mal);font-size:13px;margin-top:8px}
+.aviso{font-size:13px;color:var(--txt2);margin:8px 0 0}
+.error{color:var(--mal)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow:auto;z-index:20}
+.overlay[hidden]{display:none}
+.caja{background:var(--bg);border:1px solid var(--borde);border-radius:14px;padding:16px;width:min(720px,100%);margin-top:20px}
+.caja h2{margin:0 0 10px;font-size:18px}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header>
   <div class="barra">
-    <h1 id="tituloClub">Partidos del club</h1>
-    <nav aria-label="Menú">
-      <button type="button" id="btnPartidos" class="primario" aria-pressed="true">Partidos</button>
-      <button type="button" id="btnFederacion" aria-pressed="false">PDF federación</button>
-      <button type="button" id="btnConfig" aria-pressed="false">Configurar</button>
-    </nav>
+    <h1 id="tituloClub">Partidos y clasificación</h1>
+    <button type="button" id="btnConfig" aria-label="Configuración">⚙️ Configuración</button>
   </div>
 </header>
 
 <main>
-  <!-- VISTA PARTIDOS -->
-  <section id="vistaPartidos">
-    <div class="card">
-      <label for="selEquipo" style="margin-top:0">Equipo</label>
-      <select id="selEquipo"></select>
+  <div class="card">
+    <label for="selEquipo" class="et" style="margin:0 0 6px;display:block">Equipo</label>
+    <select id="selEquipo" disabled><option>Cargando…</option></select>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tabPartidos" aria-selected="true" data-tab="partidos">Partidos</button>
+      <button type="button" role="tab" id="tabClas" aria-selected="false" data-tab="clasificacion">Clasificación</button>
     </div>
-    <div id="contenidoPartidos"></div>
-    <div class="acciones" style="margin-bottom:14px">
-      <button type="button" id="btnNuevoPartido" class="primario">+ Partido</button>
-    </div>
-  </section>
+  </div>
 
-  <!-- VISTA PDF FEDERACIÓN -->
-  <section id="vistaFederacion" hidden>
-    <div class="card">
-      <div class="et">PDF de la federación</div>
-      <div id="listaPdf"></div>
-    </div>
-    <div class="acciones">
-      <button type="button" id="btnNuevoPdf" class="primario">+ Añadir PDF</button>
-    </div>
-    <p class="aviso">Pega el enlace del PDF de la federación o sube el archivo. Los archivos subidos se guardan en este navegador.</p>
-  </section>
-
-  <!-- VISTA CONFIGURACIÓN -->
-  <section id="vistaConfig" hidden>
-    <div class="card">
-      <div class="et">Nombre del club</div>
-      <input id="cfgClub" type="text" maxlength="80">
-      <div class="acciones" style="margin-top:10px">
-        <button type="button" id="btnGuardarClub" class="primario">Guardar nombre</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="et">Equipos</div>
-      <div id="listaEquipos"></div>
-      <div class="acciones" style="margin-top:10px">
-        <button type="button" id="btnNuevoEquipo" class="primario">+ Equipo</button>
-      </div>
-    </div>
-    <div class="card">
-      <div class="et">Copia de seguridad</div>
-      <div class="acciones">
-        <button type="button" id="btnExportar">Exportar datos (JSON)</button>
-        <button type="button" id="btnImportar">Importar datos (JSON)</button>
-        <input id="archivoImportar" type="file" accept="application/json,.json" hidden>
-      </div>
-      <p class="aviso">Los datos se guardan solo en este navegador. Exporta una copia antes de cambiar de móvil u ordenador.</p>
-    </div>
-    <div class="card">
-      <div class="et">Zona de peligro</div>
-      <button type="button" id="btnBorrarTodo" class="peligro">Borrar todos los datos</button>
-    </div>
-  </section>
+  <div id="contenido"><p class="vacio">Cargando…</p></div>
+  <p class="aviso" id="pie"></p>
 </main>
 
-<!-- Diálogo: partido -->
-<dialog id="dlgPartido">
-  <h2 id="dlgPartidoTit">Partido</h2>
-  <form id="formPartido" method="dialog">
-    <label for="pFecha">Fecha</label><input id="pFecha" type="date" required>
-    <label for="pHora">Hora</label><input id="pHora" type="time">
-    <label for="pJornada">Jornada</label><input id="pJornada" type="text" maxlength="10">
-    <label for="pRival">Rival</label><input id="pRival" type="text" required maxlength="80">
-    <label for="pCasa">Juega</label>
-    <select id="pCasa"><option value="1">En casa</option><option value="0">Fuera</option></select>
-    <label for="pCampo">Campo / pabellón</label><input id="pCampo" type="text" maxlength="120">
-    <div class="fila2">
-      <div><label for="pL">Sets ganados por local</label><input id="pL" type="number" min="0" max="3"></div>
-      <div><label for="pV">Sets ganados por visitante</label><input id="pV" type="number" min="0" max="3"></div>
-    </div>
-    <label for="pSets">Sets (uno por línea, ej. 25-20)</label>
-    <textarea id="pSets" rows="5"></textarea>
-    <div class="err" id="errPartido" hidden></div>
-    <div class="dlg-pie">
-      <button type="button" id="btnCancelarPartido">Cancelar</button>
-      <button type="button" id="btnBorrarPartido" class="peligro" hidden>Borrar</button>
-      <button type="submit" class="primario">Guardar</button>
-    </div>
-  </form>
-</dialog>
+<!-- CONFIGURACIÓN (protegida con contraseña) -->
+<div class="overlay" id="ventanaConfig" hidden role="dialog" aria-modal="true" aria-labelledby="tCfg">
+  <div class="caja">
+    <h2 id="tCfg">⚙️ Configuración</h2>
 
-<!-- Diálogo: equipo -->
-<dialog id="dlgEquipo">
-  <h2 id="dlgEquipoTit">Equipo</h2>
-  <form id="formEquipo" method="dialog">
-    <label for="eNombre">Nombre con el que se reconoce en el club</label><input id="eNombre" type="text" required maxlength="80">
-    <label for="eNombrePdf">Nombre tal como sale en el PDF de la federación</label><input id="eNombrePdf" type="text" maxlength="80" placeholder="NOU VOLEI ALZIRA">
-    <label for="eCategoria">Categoría</label><input id="eCategoria" type="text" maxlength="40" placeholder="Infantil, Cadete, Senior…">
-    <label for="eUrl">URL del PDF de la federación para este equipo</label><input id="eUrl" type="url" maxlength="500" placeholder="https://…">
-    <div class="err" id="errEquipo" hidden></div>
-    <div class="dlg-pie">
-      <button type="button" id="btnCancelarEquipo">Cancelar</button>
-      <button type="button" id="btnBorrarEquipo" class="peligro" hidden>Borrar</button>
-      <button type="submit" class="primario">Guardar</button>
+    <div id="cfgBloqueo">
+      <p class="aviso">Introduce la contraseña para ver la configuración.</p>
+      <label for="cfgPass" class="aviso">Contraseña</label>
+      <input id="cfgPass" type="password" autocomplete="current-password">
+      <p class="error aviso" id="cfgError" hidden>Contraseña incorrecta.</p>
+      <div class="acciones">
+        <button type="button" id="btnEntrar" class="primario">Entrar</button>
+        <button type="button" data-cerrar>Cerrar</button>
+      </div>
     </div>
-  </form>
-</dialog>
 
-<!-- Diálogo: PDF -->
-<dialog id="dlgPdf">
-  <h2>PDF de la federación</h2>
-  <form id="formPdf" method="dialog">
-    <label for="fNombre">Nombre</label><input id="fNombre" type="text" required maxlength="100" placeholder="Calendario jornada 14">
-    <label for="fEnlace">Enlace (URL del PDF)</label><input id="fEnlace" type="url" placeholder="https://…">
-    <label for="fArchivo">o sube el archivo PDF</label><input id="fArchivo" type="file" accept="application/pdf,.pdf">
-    <div class="err" id="errPdf" hidden></div>
-    <div class="dlg-pie">
-      <button type="button" id="btnCancelarPdf">Cancelar</button>
-      <button type="submit" class="primario">Guardar</button>
+    <div id="cfgPanel" hidden>
+      <p class="aviso">Aquí se editan los equipos. <b>Guardar para todos</b> escribe el cambio en el repositorio y lanza la actualización de partidos.</p>
+      <label for="cfgToken" class="aviso">Token de GitHub (solo se guarda en este navegador)</label>
+      <input id="cfgToken" type="password" autocomplete="off" placeholder="github_pat_…">
+      <p class="aviso">Crea el token en GitHub › Settings › Developer settings › Fine-grained tokens, con acceso <b>solo a este repositorio</b>, permisos <b>Contents: Read and write</b> y <b>Actions: Read and write</b>, y una fecha de caducidad.</p>
+      <textarea id="cfgTexto" spellcheck="false"></textarea>
+      <p class="aviso" id="cfgEstado"></p>
+      <div class="acciones">
+        <button type="button" id="btnGuardar" class="primario">Guardar para todos</button>
+        <button type="button" id="btnActualizar">Actualizar partidos ahora</button>
+        <button type="button" id="btnComprobar">Comprobar</button>
+        <button type="button" id="btnDescargar">Descargar copia</button>
+        <button type="button" id="btnRecargar">Volver a cargar</button>
+        <button type="button" data-cerrar>Cerrar</button>
+      </div>
     </div>
-  </form>
-</dialog>
+  </div>
+</div>
 
 <script>
 (function () {
   "use strict";
-  const CLAVE = "club_partidos_v1";
-  const CLAVE_EQUIPO = "club_partidos_equipo";
+  // SHA-256 de la contraseña de configuración. Para cambiarla, en la terminal:
+  //   echo -n "tu contraseña" | sha256sum      y pega aquí el resultado.
+  const HASH_CONTRASENA = "";
+  const CLAVE_EQUIPO = "partidos_equipo";
+  const CLAVE_TAB = "partidos_tab";
   const DIAS_C = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
   const MESES_C = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 
   const $ = id => document.getElementById(id);
   const esc = v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const hoyIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const fechaD = s => new Date(s + "T12:00:00");
-  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-
-  // ---------- Datos (solo en este navegador) ----------
-  const VACIO = { club: "Mi club", equipos: [], partidos: [], pdfs: [] };
-  let datos = cargar();
-
-  function cargar() {
-    try {
-      const d = JSON.parse(localStorage.getItem(CLAVE) || "null");
-      if (d && typeof d === "object") return Object.assign({}, VACIO, d);
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(VACIO));
-  }
-  function guardar() {
-    try { localStorage.setItem(CLAVE, JSON.stringify(datos)); return true; }
-    catch (e) { alert("No se han podido guardar los datos en este navegador."); return false; }
-  }
-  const equipoActual = () => {
-    const id = localStorage.getItem(CLAVE_EQUIPO);
-    return datos.equipos.find(e => e.id === id) || datos.equipos[0] || null;
-  };
-  const partidosDe = id => datos.partidos.filter(p => p.equipoId === id).sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.hora || "").localeCompare(b.hora || ""));
   const jugado = p => !!p.res || p.fecha < hoyIso();
   const gana = p => p.res ? (p.casa ? p.res.l > p.res.v : p.res.v > p.res.l) : null;
+  const mapa = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  const leer = k => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
+  const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
-  // ---------- Menú ----------
-  const vistas = { partidos: ["vistaPartidos", "btnPartidos"], federacion: ["vistaFederacion", "btnFederacion"], config: ["vistaConfig", "btnConfig"] };
-  function irA(v) {
-    Object.entries(vistas).forEach(([k, [sec, btn]]) => {
-      $(sec).hidden = k !== v;
-      $(btn).setAttribute("aria-pressed", String(k === v));
-      $(btn).classList.toggle("primario", k === v);
-    });
-    if (v === "partidos") pintarPartidos();
-    if (v === "federacion") pintarPdfs();
-    if (v === "config") pintarConfig();
-  }
+  let datos = null;
+  let tab = leer(CLAVE_TAB) === "clasificacion" ? "clasificacion" : "partidos";
 
-  // ---------- Partidos ----------
-  function pintarSelector() {
+  async function cargarDatos() {
+    try {
+      const r = await fetch("datos.json", { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status);
+      datos = await r.json();
+    } catch (e) {
+      $("contenido").innerHTML = `<div class="card"><p class="vacio error">No se han podido cargar los partidos. Inténtalo más tarde.</p></div>`;
+      return;
+    }
+    $("tituloClub").textContent = datos.club || "Partidos y clasificación";
+    const eqs = datos.equipos || [];
     const sel = $("selEquipo");
-    if (!datos.equipos.length) { sel.innerHTML = ""; sel.disabled = true; return; }
+    if (!eqs.length) { sel.innerHTML = `<option>Sin equipos</option>`; sel.disabled = true; $("contenido").innerHTML = `<div class="card"><p class="vacio">Todavía no hay equipos publicados.</p></div>`; return; }
     sel.disabled = false;
-    const actual = equipoActual();
-    sel.innerHTML = datos.equipos.map(e => `<option value="${esc(e.id)}"${actual && e.id === actual.id ? " selected" : ""}>${esc(e.nombre)}${e.categoria ? " · " + esc(e.categoria) : ""}</option>`).join("");
-  }
-  function pintarPartidos() {
-    pintarSelector();
-    const cont = $("contenidoPartidos");
-    $("btnNuevoPartido").disabled = !datos.equipos.length;
-    if (!datos.equipos.length) {
-      cont.innerHTML = `<div class="card"><p class="vacio">Añade primero un equipo en <b>Configurar</b>.</p></div>`;
-      return;
-    }
-    const eq = equipoActual();
-    localStorage.setItem(CLAVE_EQUIPO, eq.id);
-    const lista = partidosDe(eq.id);
-    if (!lista.length) {
-      cont.innerHTML = `<div class="card"><p class="vacio">Todavía no hay partidos para ${esc(eq.nombre)}. Pulsa «+ Partido».</p></div>`;
-      return;
-    }
-    const pendientes = lista.filter(p => !jugado(p));
-    const jugados = lista.filter(jugado).reverse();
-    const fila = p => {
-      const f = fechaD(p.fecha);
-      const marcador = p.res
-        ? `<span class="pill ${gana(p) ? "g" : "p"}">${p.res.l} - ${p.res.v}</span>`
-        : `<span class="pill">VS</span>`;
-      const sets = p.sets && p.sets.length ? `<br><small>${p.sets.map(esc).join(" · ")}</small>` : "";
-      return `<div class="fila">
-        <div class="fecha"><b>${f.getDate()} ${MESES_C[f.getMonth()]}</b>${esc(DIAS_C[f.getDay()])} ${esc(p.hora || "")}</div>
-        <div class="rival">${p.casa ? "vs" : "en"} ${esc(p.rival)}<small>${p.jornada ? "Jornada " + esc(p.jornada) + " · " : ""}${p.casa ? "Casa" : "Fuera"}${p.campo ? " · " + esc(p.campo) : ""}</small>${sets}</div>
-        <div><button type="button" data-editar="${esc(p.id)}" aria-label="Editar partido">✏️</button> ${marcador}</div>
-      </div>`;
-    };
-    cont.innerHTML = `<div class="card"><div class="et">Próximos</div>${pendientes.length ? pendientes.map(fila).join("") : `<p class="vacio">No hay partidos pendientes.</p>`}</div>
-      <div class="card"><div class="et">Jugados</div>${jugados.length ? jugados.map(fila).join("") : `<p class="vacio">Todavía no se ha jugado ningún partido.</p>`}</div>`;
+    const guardado = leer(CLAVE_EQUIPO);
+    const actual = eqs.find(e => e.id === guardado) ? guardado : eqs[0].id;
+    sel.innerHTML = eqs.map(e => `<option value="${esc(e.id)}"${e.id === actual ? " selected" : ""}>${esc(e.nombre)} · ${esc(e.categoria)}</option>`).join("");
+    pintarTabs();
+    pintar();
+    $("pie").textContent = datos.actualizado ? `Datos de la federación, actualizados el ${new Date(datos.actualizado).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}.` : "";
   }
 
-  let partidoEditando = null;
-  function abrirPartido(id) {
-    const eq = equipoActual();
+  const equipo = () => (datos.equipos || []).find(e => e.id === $("selEquipo").value);
+
+  function pintarTabs() {
+    document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+  }
+
+  function fila(p) {
+    const f = fechaD(p.fecha);
+    const marcador = p.res
+      ? `<span class="pill ${gana(p) ? "g" : "p"}">${p.res.l} - ${p.res.v}</span>`
+      : `<span class="pill">VS</span>`;
+    const sets = p.sets && p.sets.length ? `<span class="sets">${p.sets.map(esc).join(" · ")}</span>` : "";
+    const lugar = p.campo || (p.casa ? "Local" : "Visitante");
+    return `<div class="fila">
+      <div class="fecha"><b>${f.getDate()} ${MESES_C[f.getMonth()]}</b>${esc(DIAS_C[f.getDay()])} ${esc(p.hora || "")}</div>
+      <div class="rival">${p.casa ? "vs" : "en"} ${esc(p.rival)}<small>${p.jornada ? "Jornada " + esc(p.jornada) + " · " : ""}${p.casa ? "Casa" : "Fuera"}${p.campo ? " · " + esc(lugar) : ""}</small>${sets}</div>
+      <div>${marcador}</div>
+    </div>`;
+  }
+
+  function tarjetaProximo(eq) {
+    const p = eq.partidos.filter(x => !jugado(x)).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
+    if (!p) return `<div class="card prox"><div class="et">Próximo partido</div><p class="vacio">No hay más partidos programados por ahora.</p></div>`;
+    const nva = { nombre: eq.nombre }, otro = { nombre: p.rival };
+    const [l, v] = p.casa ? [nva, otro] : [otro, nva];
+    const f = fechaD(p.fecha);
+    const lugar = p.campo || (p.casa ? "Local" : "Visitante");
+    return `<div class="card prox">
+      <div class="et">Próximo partido</div>
+      <div class="cuando">${DIAS[f.getDay()]} ${f.getDate()} de ${MESES[f.getMonth()]}${p.hora ? " · " + esc(p.hora) : ""}</div>
+      <div class="sub">${p.jornada ? "Jornada " + esc(p.jornada) : ""}${p.hora ? "" : (p.jornada ? " · " : "") + "Hora por confirmar"}</div>
+      <div class="duelo"><div>${esc(l.nombre)}</div><div class="vs">VS</div><div>${esc(v.nombre)}</div></div>
+      ${p.campo ? `<a class="lugar" href="${mapa(p.campo)}" target="_blank" rel="noopener">📍 ${esc(lugar)}</a>` : `<span class="lugar">📍 ${esc(lugar)}</span>`}
+    </div>`;
+  }
+
+  function vistaPartidos(eq) {
+    if (!eq.partidos.length) return `<div class="card"><p class="vacio">Todavía no hay partidos publicados.</p></div>`;
+    const pend = eq.partidos.filter(p => !jugado(p));
+    const hechos = eq.partidos.filter(jugado).reverse();
+    return tarjetaProximo(eq) + `
+      <div class="card"><div class="et">Pendientes</div>${pend.length ? pend.map(fila).join("") : `<p class="vacio">No hay partidos pendientes.</p>`}</div>
+      <div class="card"><div class="et">Jugados</div>${hechos.length ? hechos.map(fila).join("") : `<p class="vacio">Todavía no se ha jugado ningún partido.</p>`}</div>`;
+  }
+
+  function vistaClasificacion(eq) {
+    const c = eq.clasificacion;
+    if (!c || !c.filas || !c.filas.length) return `<div class="card"><p class="vacio">Todavía no hay clasificación publicada.</p></div>`;
+    return `<div class="card"><div class="et">Clasificación</div>
+      <table><thead><tr><th>#</th><th class="n">Equipo</th><th>PJ</th><th>PG</th><th>PG<small>(2)</small></th><th>PP<small>(1)</small></th><th>PP</th><th>Ptos</th></tr></thead><tbody>
+      ${c.filas.map(f => `<tr${f.propio ? ' class="yo"' : ""}><td>${esc(f.pos)}</td><td class="n">${esc(f.nombre)}</td><td>${esc(f.pj)}</td><td>${esc(f.pg3)}</td><td>${esc(f.pg2)}</td><td>${esc(f.pp1)}</td><td>${esc(f.pp0)}</td><td class="pt">${esc(f.pts)}</td></tr>`).join("")}
+      </tbody></table>
+      <div class="leyenda">PG: ganados 3-0 o 3-1 (3 puntos) · PG(2): ganados 3-2 (2 puntos) · PP(1): perdidos 2-3 (1 punto) · PP: perdidos 0-3 o 1-3.</div></div>`;
+  }
+
+  function pintar() {
+    const eq = equipo();
     if (!eq) return;
-    const p = id ? datos.partidos.find(x => x.id === id) : null;
-    partidoEditando = p ? p.id : null;
-    $("dlgPartidoTit").textContent = p ? "Editar partido" : "Nuevo partido";
-    $("pFecha").value = p ? p.fecha : hoyIso();
-    $("pHora").value = p ? (p.hora || "") : "";
-    $("pJornada").value = p ? (p.jornada || "") : "";
-    $("pRival").value = p ? p.rival : "";
-    $("pCasa").value = p ? (p.casa ? "1" : "0") : "1";
-    $("pCampo").value = p ? (p.campo || "") : "";
-    $("pL").value = p && p.res ? p.res.l : "";
-    $("pV").value = p && p.res ? p.res.v : "";
-    $("pSets").value = p && p.sets ? p.sets.join("\n") : "";
-    $("btnBorrarPartido").hidden = !p;
-    $("errPartido").hidden = true;
-    $("dlgPartido").showModal();
+    guardar(CLAVE_EQUIPO, eq.id);
+    guardar(CLAVE_TAB, tab);
+    pintarTabs();
+    $("contenido").innerHTML = tab === "clasificacion" ? vistaClasificacion(eq) : vistaPartidos(eq);
   }
-  $("btnNuevoPartido").addEventListener("click", () => abrirPartido(null));
-  $("selEquipo").addEventListener("change", e => { localStorage.setItem(CLAVE_EQUIPO, e.target.value); pintarPartidos(); });
-  $("contenidoPartidos").addEventListener("click", e => {
-    const b = e.target.closest("[data-editar]");
-    if (b) abrirPartido(b.dataset.editar);
-  });
-  $("btnCancelarPartido").addEventListener("click", () => $("dlgPartido").close());
-  $("btnBorrarPartido").addEventListener("click", () => {
-    if (!partidoEditando || !confirm("¿Borrar este partido?")) return;
-    datos.partidos = datos.partidos.filter(p => p.id !== partidoEditando);
-    if (guardar()) { $("dlgPartido").close(); pintarPartidos(); }
-  });
-  $("formPartido").addEventListener("submit", e => {
-    e.preventDefault();
-    const eq = equipoActual();
-    const l = $("pL").value, v = $("pV").value;
-    const sets = $("pSets").value.split("\n").map(s => s.trim()).filter(Boolean);
-    if (!$("pFecha").value || !$("pRival").value.trim()) { mostrarErr("errPartido", "Falta la fecha o el rival."); return; }
-    if (sets.some(s => !/^\d{1,2}-\d{1,2}$/.test(s))) { mostrarErr("errPartido", "Cada set debe tener el formato 25-20."); return; }
-    const p = {
-      id: partidoEditando || uid(),
-      equipoId: eq.id,
-      fecha: $("pFecha").value,
-      hora: $("pHora").value,
-      jornada: $("pJornada").value.trim(),
-      rival: $("pRival").value.trim(),
-      casa: $("pCasa").value === "1",
-      campo: $("pCampo").value.trim(),
-      res: l !== "" && v !== "" ? { l: Number(l), v: Number(v) } : null,
-      sets
-    };
-    datos.partidos = datos.partidos.filter(x => x.id !== p.id).concat(p);
-    if (guardar()) { $("dlgPartido").close(); pintarPartidos(); }
-  });
 
-  // ---------- PDF federación ----------
-  let pdfEditando = null;
-  function pintarPdfs() {
-    const cont = $("listaPdf");
-    if (!datos.pdfs.length) { cont.innerHTML = `<p class="vacio">Todavía no hay PDF. Añade el de la federación con «+ Añadir PDF».</p>`; return; }
-    cont.innerHTML = datos.pdfs.map(f => {
-      const abrir = f.archivo ? `<a class="btn" href="${f.archivo}" download="${esc(f.nombreArchivo || f.nombre)}.pdf">Descargar</a>`
-                              : `<a class="btn" href="${esc(f.enlace)}" target="_blank" rel="noopener">Abrir</a>`;
-      const origen = f.archivo ? "Archivo subido" : esc(f.enlace);
-      return `<div class="pdf"><div class="txt"><div class="n">${esc(f.nombre)}</div><div class="u">${origen}</div></div>
-        ${abrir}
-        <button type="button" data-editar-pdf="${esc(f.id)}" aria-label="Editar">✏️</button>
-        <button type="button" data-borrar-pdf="${esc(f.id)}" class="peligro" aria-label="Borrar">🗑️</button></div>`;
-    }).join("");
-  }
-  function abrirPdf(id) {
-    const f = id ? datos.pdfs.find(x => x.id === id) : null;
-    pdfEditando = f ? f.id : null;
-    $("fNombre").value = f ? f.nombre : "";
-    $("fEnlace").value = f && f.enlace ? f.enlace : "";
-    $("fArchivo").value = "";
-    $("errPdf").hidden = true;
-    $("dlgPdf").showModal();
-  }
-  $("btnNuevoPdf").addEventListener("click", () => abrirPdf(null));
-  $("btnCancelarPdf").addEventListener("click", () => $("dlgPdf").close());
-  $("listaPdf").addEventListener("click", e => {
-    const ed = e.target.closest("[data-editar-pdf]"), bo = e.target.closest("[data-borrar-pdf]");
-    if (ed) abrirPdf(ed.dataset.editarPdf);
-    if (bo && confirm("¿Borrar este PDF de la lista?")) {
-      datos.pdfs = datos.pdfs.filter(x => x.id !== bo.dataset.borrarPdf);
-      if (guardar()) pintarPdfs();
-    }
-  });
-  $("formPdf").addEventListener("submit", async e => {
-    e.preventDefault();
-    const nombre = $("fNombre").value.trim();
-    const enlace = $("fEnlace").value.trim();
-    const archivo = $("fArchivo").files[0];
-    const previo = pdfEditando ? datos.pdfs.find(x => x.id === pdfEditando) : null;
-    if (!nombre) { mostrarErr("errPdf", "Pon un nombre."); return; }
-    if (!enlace && !archivo && !(previo && (previo.enlace || previo.archivo))) { mostrarErr("errPdf", "Pon un enlace o sube un archivo."); return; }
-    if (archivo && archivo.type !== "application/pdf" && !archivo.name.toLowerCase().endsWith(".pdf")) { mostrarErr("errPdf", "El archivo debe ser un PDF."); return; }
-    let dataUrl = previo ? previo.archivo : undefined;
-    let nombreArchivo = previo ? previo.nombreArchivo : undefined;
-    if (archivo) {
-      dataUrl = await leerComoDataUrl(archivo);
-      nombreArchivo = archivo.name.replace(/\.pdf$/i, "");
-    }
-    const f = { id: pdfEditando || uid(), nombre, enlace: archivo ? "" : enlace, archivo: archivo ? dataUrl : (enlace ? undefined : dataUrl), nombreArchivo };
-    if (!f.enlace) delete f.enlace;
-    if (!f.archivo) delete f.archivo;
-    datos.pdfs = datos.pdfs.filter(x => x.id !== f.id).concat(f);
-    if (guardar()) { $("dlgPdf").close(); pintarPdfs(); }
-    else { datos.pdfs = datos.pdfs.filter(x => x.id !== f.id); }
-  });
-  function leerComoDataUrl(file) {
-    return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
-  }
+  document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; pintar(); }));
+  $("selEquipo").addEventListener("change", pintar);
 
   // ---------- Configuración ----------
-  function pintarConfig() {
-    $("cfgClub").value = datos.club || "";
-    $("tituloClub").textContent = datos.club || "Partidos del club";
-    $("listaEquipos").innerHTML = datos.equipos.length
-      ? datos.equipos.map(e => `<div class="pdf"><div class="txt"><div class="n">${esc(e.nombre)}</div>  <div class="u">${esc(e.categoria || "Sin categoría")}${e.pdfUrl ? " · PDF: " + esc(e.pdfUrl) : " · sin PDF"}</div></div>
-          <button type="button" data-editar-equipo="${esc(e.id)}" aria-label="Editar equipo">✏️</button></div>`).join("")
-      : `<p class="vacio">Todavía no hay equipos.</p>`;
+  async function sha256Hex(texto) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
   }
-  $("btnGuardarClub").addEventListener("click", () => {
-    datos.club = $("cfgClub").value.trim() || "Mi club";
-    if (guardar()) pintarConfig();
-  });
-  let equipoEditando = null;
-  function abrirEquipo(id) {
-    const e = id ? datos.equipos.find(x => x.id === id) : null;
-    equipoEditando = e ? e.id : null;
-    $("dlgEquipoTit").textContent = e ? "Editar equipo" : "Nuevo equipo";
-    $("eNombre").value = e ? e.nombre : "";
-    $("eNombrePdf").value = e ? (e.nombrePdf || "") : "";
-    $("eCategoria").value = e ? (e.categoria || "") : "";
-    $("eUrl").value = e ? (e.pdfUrl || "") : "";
-    $("btnBorrarEquipo").hidden = !e;
-    $("errEquipo").hidden = true;
-    $("dlgEquipo").showModal();
+  function abrirConfig() {
+    $("ventanaConfig").hidden = false;
+    $("cfgError").hidden = true;
+    $("cfgPass").value = "";
+    if (!HASH_CONTRASENA) {
+      $("cfgBloqueo").innerHTML = `<p class="error aviso">La configuración todavía no tiene contraseña. Hay que poner el HASH_CONTRASENA en index.html.</p>
+        <div class="acciones"><button type="button" data-cerrar>Cerrar</button></div>`;
+      document.querySelectorAll("[data-cerrar]").forEach(b => b.addEventListener("click", cerrarConfig));
+      return;
+    }
+    $("cfgBloqueo").hidden = false;
+    $("cfgPanel").hidden = true;
+    $("cfgPass").focus();
   }
-  $("btnNuevoEquipo").addEventListener("click", () => abrirEquipo(null));
-  $("listaEquipos").addEventListener("click", e => {
-    const b = e.target.closest("[data-editar-equipo]");
-    if (b) abrirEquipo(b.dataset.editarEquipo);
-  });
-  $("btnCancelarEquipo").addEventListener("click", () => $("dlgEquipo").close());
-  $("btnBorrarEquipo").addEventListener("click", () => {
-    if (!equipoEditando || !confirm("¿Borrar el equipo y sus partidos?")) return;
-    datos.equipos = datos.equipos.filter(x => x.id !== equipoEditando);
-    datos.partidos = datos.partidos.filter(p => p.equipoId !== equipoEditando);
-    if (guardar()) { $("dlgEquipo").close(); pintarConfig(); }
-  });
-  $("formEquipo").addEventListener("submit", e => {
-    e.preventDefault();
-    const nombre = $("eNombre").value.trim();
-    if (!nombre) { mostrarErr("errEquipo", "Pon el nombre del club para este equipo."); return; }
-    const url = $("eUrl").value.trim();
-    if (url && !/^https:\/\//i.test(url)) { mostrarErr("errEquipo", "La URL del PDF debe empezar por https://"); return; }
-    const nombrePdf = $("eNombrePdf").value.trim();
-    const eq = { id: equipoEditando || uid(), nombre, nombrePdf, categoria: $("eCategoria").value.trim(), pdfUrl: url };
-    datos.equipos = datos.equipos.filter(x => x.id !== eq.id).concat(eq);
-    if (guardar()) { $("dlgEquipo").close(); pintarConfig(); }
-  });
+  function cerrarConfig() { $("ventanaConfig").hidden = true; }
+  async function entrar() {
+    const ok = (await sha256Hex($("cfgPass").value)) === HASH_CONTRASENA;
+    if (!ok) { $("cfgError").hidden = false; $("cfgPass").select(); return; }
+    $("cfgBloqueo").hidden = true;
+    $("cfgPanel").hidden = false;
+    $("cfgToken").value = tokenGuardado();
+    await cargarEquiposJson();
+  }
+  // ---------- GitHub (guardar para todos) ----------
+  const CLAVE_TOKEN = "partidos_token";
+  const FICHERO = "equipos.json";
+  const WORKFLOW = "actualizar.yml";
+  // Owner y repositorio salen de la propia dirección: https://USUARIO.github.io/REPO/
+  const repo = () => {
+    const owner = location.hostname.split(".")[0];
+    const nombre = location.pathname.split("/").filter(Boolean)[0] || "";
+    return { owner, nombre };
+  };
+  const tokenGuardado = () => leer(CLAVE_TOKEN);
+  async function api(ruta, opciones = {}) {
+    const { owner, nombre } = repo();
+    const r = await fetch(`https://api.github.com/repos/${owner}/${nombre}${ruta}`, {
+      ...opciones,
+      headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + tokenGuardado(), "X-GitHub-Api-Version": "2022-11-28", ...(opciones.headers || {}) },
+    });
+    if (!r.ok) {
+      const txt = await r.text().catch(() => "");
+      throw new Error(`GitHub respondió ${r.status}${txt ? ": " + (JSON.parse(txt || "{}").message || "") : ""}`);
+    }
+    return r.status === 204 ? null : r.json();
+  }
+  const aBase64 = texto => btoa(unescape(encodeURIComponent(texto)));
+  const deBase64 = b64 => decodeURIComponent(escape(atob(b64.replace(/\n/g, ""))));
 
-  // ---------- Copia de seguridad ----------
-  $("btnExportar").addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(datos, null, 2)], { type: "application/json" });
+  async function cargarEquiposJson() {
+    const token = $("cfgToken").value.trim() || tokenGuardado();
+    if (token) guardar(CLAVE_TOKEN, token);
+    $("cfgEstado").textContent = "Cargando equipos.json…";
+    try {
+      let texto;
+      if (tokenGuardado()) {
+        const f = await api(`/contents/${FICHERO}`);
+        texto = deBase64(f.content);
+        $("cfgEstado").dataset.sha = f.sha;
+      } else {
+        const r = await fetch(FICHERO, { cache: "no-store" });
+        if (!r.ok) throw new Error(r.status);
+        texto = await r.text();
+      }
+      $("cfgTexto").value = JSON.stringify(JSON.parse(texto), null, 2);
+      $("cfgEstado").textContent = tokenGuardado() ? "Cargado del repositorio." : "Cargado (modo solo lectura: falta el token para guardar).";
+    } catch (e) {
+      $("cfgEstado").textContent = "No se pudo leer equipos.json: " + e.message;
+    }
+  }
+
+  async function guardarParaTodos() {
+    if (!comprobar()) return;
+    if (!tokenGuardado()) {
+      const t = $("cfgToken").value.trim();
+      if (!t) { $("cfgEstado").textContent = "Pon el token de GitHub para guardar."; $("cfgEstado").className = "aviso error"; return; }
+      guardar(CLAVE_TOKEN, t);
+    }
+    $("btnGuardar").disabled = true;
+    try {
+      $("cfgEstado").textContent = "Guardando en GitHub…";
+      const actual = await api(`/contents/${FICHERO}`);            // versión actual (sha) para no pisar cambios ajenos
+      const contenido = $("cfgTexto").value.trim() + "\n";
+      await api(`/contents/${FICHERO}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: "Configuración de equipos", content: aBase64(contenido), sha: actual.sha }),
+      });
+      $("cfgEstado").textContent = "Guardado. Actualizando los partidos…";
+      await lanzarActualizacion();
+      $("cfgEstado").textContent = "Guardado para todos. La actualización de partidos tarda unos minutos; luego recarga la página.";
+      $("cfgEstado").className = "aviso";
+    } catch (e) {
+      $("cfgEstado").textContent = "No se ha podido guardar: " + e.message + ". Comprueba el token y sus permisos.";
+      $("cfgEstado").className = "aviso error";
+    } finally {
+      $("btnGuardar").disabled = false;
+    }
+  }
+
+  async function lanzarActualizacion() {
+    await api(`/actions/workflows/${WORKFLOW}/dispatches`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: "main" }),
+    });
+  }
+  async function actualizarAhora() {
+    if (!tokenGuardado()) { $("cfgEstado").textContent = "Pon el token de GitHub primero."; $("cfgEstado").className = "aviso error"; return; }
+    try {
+      await lanzarActualizacion();
+      $("cfgEstado").textContent = "Actualización lanzada. Tarda unos minutos.";
+      $("cfgEstado").className = "aviso";
+    } catch (e) {
+      $("cfgEstado").textContent = "No se ha podido lanzar: " + e.message;
+      $("cfgEstado").className = "aviso error";
+    }
+  }
+
+  function comprobar() {
+    try {
+      const c = JSON.parse($("cfgTexto").value);
+      if (!Array.isArray(c.equipos)) throw new Error("Falta la lista «equipos».");
+      const errores = [];
+      c.equipos.forEach((e, i) => {
+        if (!e.nombre) errores.push(`Equipo ${i + 1}: falta el nombre para el club.`);
+        if (!e.nombrePdf) errores.push(`Equipo ${i + 1}: falta el nombre tal como sale en el PDF.`);
+        if (!/^https:\/\//.test(e.pdfUrl || "")) errores.push(`Equipo ${i + 1}: la URL del PDF debe empezar por https://`);
+      });
+      if (c.hora != null && !(Number.isInteger(c.hora) && c.hora >= 0 && c.hora <= 23)) errores.push("«hora» debe ser un número entre 0 y 23.");
+      $("cfgEstado").textContent = errores.length ? errores.join(" ") : "Correcto. Ya puedes descargarlo.";
+      $("cfgEstado").className = errores.length ? "aviso error" : "aviso";
+      return !errores.length;
+    } catch (e) {
+      $("cfgEstado").textContent = "Error en el formato: " + e.message;
+      $("cfgEstado").className = "aviso error";
+      return false;
+    }
+  }
+  function descargar() {
+    if (!comprobar()) return;
+    const blob = new Blob([$("cfgTexto").value.trim() + "\n"], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "copia-partidos-" + hoyIso() + ".json";
+    a.download = "equipos.json";
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  });
-  $("btnImportar").addEventListener("click", () => $("archivoImportar").click());
-  $("archivoImportar").addEventListener("change", async e => {
-    const f = e.target.files[0];
-    if (!f) return;
-    try {
-      const d = JSON.parse(await f.text());
-      if (!d || !Array.isArray(d.equipos) || !Array.isArray(d.partidos)) throw new Error();
-      if (!confirm("Esto sustituye los datos actuales de este navegador. ¿Continuar?")) return;
-      datos = Object.assign({}, VACIO, d);
-      if (guardar()) { alert("Datos importados."); irA("config"); }
-    } catch (err) { alert("El archivo no es una copia válida."); }
-    e.target.value = "";
-  });
-  $("btnBorrarTodo").addEventListener("click", () => {
-    if (!confirm("¿Borrar TODOS los datos de este navegador? Esta acción no se puede deshacer.")) return;
-    datos = JSON.parse(JSON.stringify(VACIO));
-    localStorage.removeItem(CLAVE_EQUIPO);
-    if (guardar()) irA("config");
-  });
+  }
 
-  // ---------- Utilidades y arranque ----------
-  function mostrarErr(id, txt) { const el = $(id); el.textContent = txt; el.hidden = false; }
-  $("btnPartidos").addEventListener("click", () => irA("partidos"));
-  $("btnFederacion").addEventListener("click", () => irA("federacion"));
-  $("btnConfig").addEventListener("click", () => irA("config"));
-  $("tituloClub").textContent = datos.club || "Partidos del club";
-  irA("partidos");
+  $("btnConfig").addEventListener("click", abrirConfig);
+  $("btnEntrar").addEventListener("click", entrar);
+  $("cfgPass").addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
+  $("btnComprobar").addEventListener("click", comprobar);
+  $("btnDescargar").addEventListener("click", descargar);
+  $("btnGuardar").addEventListener("click", guardarParaTodos);
+  $("btnActualizar").addEventListener("click", actualizarAhora);
+  $("btnRecargar").addEventListener("click", cargarEquiposJson);
+  document.querySelectorAll("[data-cerrar]").forEach(b => b.addEventListener("click", cerrarConfig));
+  $("ventanaConfig").addEventListener("click", e => { if (e.target === $("ventanaConfig")) cerrarConfig(); });
+
+  cargarDatos();
 })();
 </script>
 </body>
