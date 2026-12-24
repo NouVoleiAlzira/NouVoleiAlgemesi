@@ -36,6 +36,9 @@ def bajar(url, destino):
 
 
 def main():
+    # La carpeta siempre existe, para que el paso de guardar en GitHub no falle si ningún PDF se descarga
+    (RAIZ / "Calendarios").mkdir(exist_ok=True)
+    (RAIZ / "Calendarios" / ".gitkeep").touch()
     conf = json.loads((RAIZ / "equipos.json").read_text(encoding="utf-8"))
     datos_path = RAIZ / "datos.json"
     previo = json.loads(datos_path.read_text(encoding="utf-8")) if datos_path.exists() else {}
