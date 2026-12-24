@@ -70,8 +70,6 @@ def clasificacion(lineas, nombre_pdf):
             continue
         if not dentro:
             continue
-        if "fvbcv.com" in linea and filas:
-            break   # pie de página: la tabla ha terminado
         m = FILA_CLASIF.match(linea)
         if not m or "DESCANSA" in linea:
             continue
@@ -86,6 +84,42 @@ def clasificacion(lineas, nombre_pdf):
     return {"filas": filas} if filas else None
 
 
+def todos_partidos(lineas):
+    """Todos los partidos de la liga (para el cuadrante), sin filtrar por equipo."""
+    lista = []
+    for linea in lineas:
+        m = FILA_PARTIDO.match(linea)
+        if not m:
+            continue
+        jornada, fecha, hora, resto = m.groups()
+        cols = [c.strip() for c in re.split(r"\s{2,}", resto) if c.strip()]
+        if len(cols) < 4:
+            continue
+        local, res_txt, visitante, pabellon = cols[0], cols[1], cols[2], " ".join(cols[3:])
+        if "DESCANSA" in (norm(local), norm(visitante)):
+            continue
+        r = RESULTADO.match(res_txt)
+        lista.append({
+            "jornada": jornada,
+            "fecha": datetime.strptime(fecha, "%d/%m/%Y").strftime("%Y-%m-%d"),
+            "hora": hora,
+            "local": norm(local),
+            "visitante": norm(visitante),
+            "res": {"l": int(r.group(1)), "v": int(r.group(2))} if r else None,
+            "sets": [x.strip() for x in (r.group(3) or "").split("/") if x.strip()] if r else [],
+            "campo": pabellon,
+        })
+    return lista
+
+
+def titulo_liga(lineas):
+    """Nombre de la competición: la línea que va justo después de «FEDERACIÓN ...»."""
+    for i, linea in enumerate(lineas):
+        if "FEDERACI" in linea.upper() and i + 1 < len(lineas):
+            return re.sub(r"\s+", " ", lineas[i + 1]).strip().title()
+    return ""
+
+
 def lineas_de(ruta):
     return texto_pdf(ruta).splitlines()
 
@@ -94,5 +128,6 @@ if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     ls = lineas_de(sys.argv[1])
-    print(json.dumps({"partidos": partidos(ls, sys.argv[2]), "clasificacion": clasificacion(ls, sys.argv[2])},
+    print(json.dumps({"partidos": partidos(ls, sys.argv[2]), "clasificacion": clasificacion(ls, sys.argv[2]),
+                      "liga": {"titulo": titulo_liga(ls), "partidos": todos_partidos(ls)}},
                      ensure_ascii=False, indent=2))

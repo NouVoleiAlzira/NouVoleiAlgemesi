@@ -14,7 +14,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).parent))
-from extraer_partidos import clasificacion, lineas_de, partidos  # noqa: E402
+from extraer_partidos import clasificacion, lineas_de, partidos, titulo_liga, todos_partidos  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 AHORA = datetime.now(ZoneInfo("Europe/Madrid"))
@@ -60,14 +60,17 @@ def main():
             ls = lineas_de(str(pdf))
             pts = partidos(ls, nombre_pdf)
             clas = clasificacion(ls, nombre_pdf)
+            liga = {"titulo": titulo_liga(ls), "partidos": todos_partidos(ls)}
             if not pts and not clas:
                 avisos.append(f"{nombre}: no se encuentra «{nombre_pdf}» en el PDF")
             equipos_out.append({
                 "id": slug(nombre + "-" + eq.get("categoria", "")),
                 "nombre": nombre,
+                "nombrePdf": nombre_pdf,
                 "categoria": eq.get("categoria", ""),
                 "partidos": pts,
                 "clasificacion": clas,
+                "liga": liga,
             })
             print(f"{nombre}: {len(pts)} partidos")
         except Exception as e:  # un equipo que falla no para a los demás
