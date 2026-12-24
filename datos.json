@@ -1,12 +1,13 @@
 {
   "club": "Nou Algemesí",
-  "actualizado": "2026-12-24T09:03+00:00",
+  "actualizado": "2026-12-24T09:19+00:00",
   "dia": "2026-12-24",
   "avisos": [],
   "equipos": [
     {
       "id": "nou-algemesi-senior-femeni-senior",
       "nombre": "Nou Algemesi Senior Femeni",
+      "nombrePdf": "VISCOCONFORT NOU ALGEMESÍ",
       "categoria": "Senior",
       "partidos": [
         {
@@ -462,6 +463,1739 @@
             "pp0": 8,
             "pts": 2,
             "propio": true
+          },
+          {
+            "pos": 12,
+            "nombre": "BLU VOLLEY MAS CAMARENA",
+            "pj": 9,
+            "pg3": 0,
+            "pg2": 0,
+            "pp1": 1,
+            "pp0": 8,
+            "pts": 1,
+            "propio": false
+          }
+        ]
+      },
+      "liga": {
+        "titulo": "2ª División Senior Femenino - Liga Regular - Grupo 1",
+        "partidos": [
+          {
+            "jornada": "1",
+            "fecha": "2026-10-04",
+            "hora": "10:00",
+            "local": "ORBOLUX CVTORRENT",
+            "visitante": "CV ALTAMIRA VLC DANA",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "18-25",
+              "15-25",
+              "16-25"
+            ],
+            "campo": "C.E. TOLL L,ALBERCA (TORRENT) PISTA 1"
+          },
+          {
+            "jornada": "1",
+            "fecha": "2026-10-04",
+            "hora": "11:00",
+            "local": "VOLEY QUART",
+            "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-8",
+              "25-19",
+              "25-12"
+            ],
+            "campo": "PAB.MUN. QUART POBLET"
+          },
+          {
+            "jornada": "1",
+            "fecha": "2026-10-04",
+            "hora": "12:00",
+            "local": "BLU VOLLEY MAS CAMARENA",
+            "visitante": "CV VINARÒS",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "12-25",
+              "26-28",
+              "20-25"
+            ],
+            "campo": "RESORT MAS CAMARENA (PISTA 2)"
+          },
+          {
+            "jornada": "1",
+            "fecha": "2026-10-04",
+            "hora": "13:00",
+            "local": "CV CID CAMPEADOR - A",
+            "visitante": "CV CATARROJA HIDRA",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "14-25",
+              "22-25",
+              "22-25"
+            ],
+            "campo": "IES CID CAMPEADOR (VALENCIA)"
+          },
+          {
+            "jornada": "1",
+            "fecha": "2026-10-04",
+            "hora": "17:00",
+            "local": "CV CAMP DE TURIA",
+            "visitante": "CV MEDITERRÁNEO",
+            "res": {
+              "l": 1,
+              "v": 3
+            },
+            "sets": [
+              "19-25",
+              "26-24",
+              "24-26",
+              "17-25"
+            ],
+            "campo": "POLIDEPORTIVO L,ELIANA"
+          },
+          {
+            "jornada": "1",
+            "fecha": "2026-10-06",
+            "hora": "20:00",
+            "local": "CV PICASSENT",
+            "visitante": "PED CHESTE",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "12-25",
+              "19-25",
+              "21-25"
+            ],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "2",
+            "fecha": "2026-10-15",
+            "hora": "20:30",
+            "local": "PED CHESTE",
+            "visitante": "BLU VOLLEY MAS CAMARENA",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-14",
+              "25-6",
+              "25-19"
+            ],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "2",
+            "fecha": "2026-10-17",
+            "hora": "19:30",
+            "local": "CV MEDITERRÁNEO",
+            "visitante": "CV PICASSENT",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-18",
+              "25-9",
+              "25-15"
+            ],
+            "campo": "PAB. PABLO HERRERA (CS)"
+          },
+          {
+            "jornada": "2",
+            "fecha": "2026-10-17",
+            "hora": "20:00",
+            "local": "CV CATARROJA HIDRA",
+            "visitante": "CV CAMP DE TURIA",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-18",
+              "25-20",
+              "25-23"
+            ],
+            "campo": "PAV. COLEGIO LARRODÉ (CATARROJA)"
+          },
+          {
+            "jornada": "2",
+            "fecha": "2026-11-14",
+            "hora": "18:00",
+            "local": "CV ALTAMIRA VLC DANA",
+            "visitante": "VOLEY QUART",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-18",
+              "25-21",
+              "25-19"
+            ],
+            "campo": "PAB. DE LA FUENSANTA (P.CENTRAL) (VALENCIA)"
+          },
+          {
+            "jornada": "2",
+            "fecha": "2026-12-23",
+            "hora": "19:00",
+            "local": "VISCOCONFORT NOU ALGEMESÍ",
+            "visitante": "CV CID CAMPEADOR - A",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "13-25",
+              "8-25",
+              "23-25"
+            ],
+            "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+          },
+          {
+            "jornada": "2",
+            "fecha": "2027-03-14",
+            "hora": "17:00",
+            "local": "CV VINARÒS",
+            "visitante": "ORBOLUX CVTORRENT",
+            "res": null,
+            "sets": [],
+            "campo": "PAB.MUN. VINARÒS"
+          },
+          {
+            "jornada": "3",
+            "fecha": "2026-10-24",
+            "hora": "19:00",
+            "local": "CV CID CAMPEADOR - A",
+            "visitante": "CV ALTAMIRA VLC DANA",
+            "res": {
+              "l": 1,
+              "v": 3
+            },
+            "sets": [
+              "15-25",
+              "20-25",
+              "25-17",
+              "12-25"
+            ],
+            "campo": "IES CID CAMPEADOR (VALENCIA)"
+          },
+          {
+            "jornada": "3",
+            "fecha": "2026-10-24",
+            "hora": "20:00",
+            "local": "CV PICASSENT",
+            "visitante": "CV CATARROJA HIDRA",
+            "res": {
+              "l": 3,
+              "v": 1
+            },
+            "sets": [
+              "27-29",
+              "25-19",
+              "25-22",
+              "25-17"
+            ],
+            "campo": "GIMNASIO POLID. MUN. PICASSENT"
+          },
+          {
+            "jornada": "3",
+            "fecha": "2026-10-25",
+            "hora": "11:00",
+            "local": "VOLEY QUART",
+            "visitante": "CV VINARÒS",
+            "res": {
+              "l": 2,
+              "v": 3
+            },
+            "sets": [
+              "25-19",
+              "25-20",
+              "26-28",
+              "18-25",
+              "11-15"
+            ],
+            "campo": "PAB.MUN. QUART POBLET"
+          },
+          {
+            "jornada": "3",
+            "fecha": "2026-10-25",
+            "hora": "12:00",
+            "local": "BLU VOLLEY MAS CAMARENA",
+            "visitante": "ORBOLUX CVTORRENT",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "22-25",
+              "8-25",
+              "12-25"
+            ],
+            "campo": "RESORT MAS CAMARENA (PISTA 2)"
+          },
+          {
+            "jornada": "3",
+            "fecha": "2026-10-25",
+            "hora": "17:00",
+            "local": "CV CAMP DE TURIA",
+            "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+            "res": {
+              "l": 3,
+              "v": 1
+            },
+            "sets": [
+              "25-16",
+              "24-26",
+              "25-18",
+              "25-16"
+            ],
+            "campo": "POLIDEPORTIVO L,ELIANA"
+          },
+          {
+            "jornada": "3",
+            "fecha": "2026-11-30",
+            "hora": "20:00",
+            "local": "PED CHESTE",
+            "visitante": "CV MEDITERRÁNEO",
+            "res": {
+              "l": 3,
+              "v": 1
+            },
+            "sets": [
+              "25-15",
+              "24-26",
+              "25-22",
+              "26-25"
+            ],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "4",
+            "fecha": "2026-10-27",
+            "hora": "20:00",
+            "local": "CV CATARROJA HIDRA",
+            "visitante": "PED CHESTE",
+            "res": {
+              "l": 1,
+              "v": 3
+            },
+            "sets": [
+              "13-25",
+              "15-25",
+              "25-19",
+              "13-25"
+            ],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "4",
+            "fecha": "2026-10-31",
+            "hora": "16:00",
+            "local": "VISCOCONFORT NOU ALGEMESÍ",
+            "visitante": "CV PICASSENT",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "13-25",
+              "12-25",
+              "17-25"
+            ],
+            "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+          },
+          {
+            "jornada": "4",
+            "fecha": "2026-10-31",
+            "hora": "17:30",
+            "local": "ORBOLUX CVTORRENT",
+            "visitante": "VOLEY QUART",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-10",
+              "25-18",
+              "25-19"
+            ],
+            "campo": "C.E. TOLL L,ALBERCA (TORRENT) PISTA 3"
+          },
+          {
+            "jornada": "4",
+            "fecha": "2026-11-01",
+            "hora": "12:00",
+            "local": "CV ALTAMIRA VLC DANA",
+            "visitante": "CV CAMP DE TURIA",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-11",
+              "25-14",
+              "25-7"
+            ],
+            "campo": "PAB. DE LA FUENSANTA (P.CENTRAL) (VALENCIA)"
+          },
+          {
+            "jornada": "4",
+            "fecha": "2027-01-10",
+            "hora": "17:00",
+            "local": "CV MEDITERRÁNEO",
+            "visitante": "BLU VOLLEY MAS CAMARENA",
+            "res": null,
+            "sets": [],
+            "campo": "PAB. PABLO HERRERA (CS)"
+          },
+          {
+            "jornada": "4",
+            "fecha": "2027-04-11",
+            "hora": "12:00",
+            "local": "CV VINARÒS",
+            "visitante": "CV CID CAMPEADOR - A",
+            "res": null,
+            "sets": [],
+            "campo": "PAB.MUN. VINARÒS"
+          },
+          {
+            "jornada": "5",
+            "fecha": "2026-11-04",
+            "hora": "20:00",
+            "local": "PED CHESTE",
+            "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-7",
+              "25-13",
+              "25-9"
+            ],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "5",
+            "fecha": "2026-11-07",
+            "hora": "20:00",
+            "local": "CV PICASSENT",
+            "visitante": "CV ALTAMIRA VLC DANA",
+            "res": {
+              "l": 1,
+              "v": 3
+            },
+            "sets": [
+              "13-25",
+              "9-25",
+              "25-21",
+              "13-25"
+            ],
+            "campo": "GIMNASIO POLID. MUN. PICASSENT"
+          },
+          {
+            "jornada": "5",
+            "fecha": "2026-11-08",
+            "hora": "10:00",
+            "local": "CV MEDITERRÁNEO",
+            "visitante": "CV CATARROJA HIDRA",
+            "res": {
+              "l": 3,
+              "v": 1
+            },
+            "sets": [
+              "24-26",
+              "25-14",
+              "25-10",
+              "25-16"
+            ],
+            "campo": "PAB. PABLO HERRERA (CS)"
+          },
+          {
+            "jornada": "5",
+            "fecha": "2026-11-08",
+            "hora": "11:30",
+            "local": "CV CAMP DE TURIA",
+            "visitante": "CV VINARÒS",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "11-25",
+              "16-25",
+              "12-25"
+            ],
+            "campo": "P.D. POBLA VALLBONA (PAB. PISTA CENTRAL)"
+          },
+          {
+            "jornada": "5",
+            "fecha": "2026-11-08",
+            "hora": "12:00",
+            "local": "BLU VOLLEY MAS CAMARENA",
+            "visitante": "VOLEY QUART",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "17-25",
+              "13-25",
+              "10-25"
+            ],
+            "campo": "RESORT MAS CAMARENA (PISTA 2)"
+          },
+          {
+            "jornada": "5",
+            "fecha": "2026-11-08",
+            "hora": "13:00",
+            "local": "CV CID CAMPEADOR - A",
+            "visitante": "ORBOLUX CVTORRENT",
+            "res": {
+              "l": 2,
+              "v": 3
+            },
+            "sets": [
+              "25-23",
+              "25-18",
+              "25-27",
+              "22-25",
+              "12-15"
+            ],
+            "campo": "IES CID CAMPEADOR (VALENCIA)"
+          },
+          {
+            "jornada": "6",
+            "fecha": "2026-11-14",
+            "hora": "17:30",
+            "local": "ORBOLUX CVTORRENT",
+            "visitante": "CV CAMP DE TURIA",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-14",
+              "25-11",
+              "25-5"
+            ],
+            "campo": "C.E. TOLL L,ALBERCA (TORRENT) PISTA 3"
+          },
+          {
+            "jornada": "6",
+            "fecha": "2026-11-14",
+            "hora": "18:00",
+            "local": "VISCOCONFORT NOU ALGEMESÍ",
+            "visitante": "CV MEDITERRÁNEO",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "18-25",
+              "18-25",
+              "16-25"
+            ],
+            "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+          },
+          {
+            "jornada": "6",
+            "fecha": "2026-11-14",
+            "hora": "20:00",
+            "local": "CV CATARROJA HIDRA",
+            "visitante": "BLU VOLLEY MAS CAMARENA",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-22",
+              "25-19",
+              "25-20"
+            ],
+            "campo": "PAV. COLEGIO LARRODÉ (CATARROJA)"
+          },
+          {
+            "jornada": "6",
+            "fecha": "2026-11-15",
+            "hora": "11:00",
+            "local": "VOLEY QUART",
+            "visitante": "CV CID CAMPEADOR - A",
+            "res": {
+              "l": 3,
+              "v": 1
+            },
+            "sets": [
+              "14-25",
+              "25-18",
+              "25-21",
+              "25-20"
+            ],
+            "campo": "PAB.MUN. QUART POBLET"
+          },
+          {
+            "jornada": "6",
+            "fecha": "2026-11-15",
+            "hora": "12:00",
+            "local": "CV VINARÒS",
+            "visitante": "CV PICASSENT",
+            "res": {
+              "l": 2,
+              "v": 3
+            },
+            "sets": [
+              "25-13",
+              "25-20",
+              "21-25",
+              "21-25",
+              "12-15"
+            ],
+            "campo": "PAB.MUN. VINARÒS"
+          },
+          {
+            "jornada": "6",
+            "fecha": "2026-11-18",
+            "hora": "20:00",
+            "local": "CV ALTAMIRA VLC DANA",
+            "visitante": "PED CHESTE",
+            "res": {
+              "l": 2,
+              "v": 3
+            },
+            "sets": [
+              "14-25",
+              "25-18",
+              "23-25",
+              "25-15",
+              "9-15"
+            ],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "7",
+            "fecha": "2026-11-21",
+            "hora": "17:00",
+            "local": "CV CAMP DE TURIA",
+            "visitante": "VOLEY QUART",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "10-25",
+              "10-25",
+              "21-25"
+            ],
+            "campo": "POLIDEPORTIVO L,ELIANA"
+          },
+          {
+            "jornada": "7",
+            "fecha": "2026-11-21",
+            "hora": "18:00",
+            "local": "CV PICASSENT",
+            "visitante": "ORBOLUX CVTORRENT",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "23-25",
+              "22-25",
+              "23-25"
+            ],
+            "campo": "GIMNASIO POLID. MUN. PICASSENT"
+          },
+          {
+            "jornada": "7",
+            "fecha": "2026-11-22",
+            "hora": "12:00",
+            "local": "BLU VOLLEY MAS CAMARENA",
+            "visitante": "CV CID CAMPEADOR - A",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "8-25",
+              "18-25",
+              "20-25"
+            ],
+            "campo": "RESORT MAS CAMARENA (PISTA 2)"
+          },
+          {
+            "jornada": "7",
+            "fecha": "2026-11-22",
+            "hora": "13:00",
+            "local": "CV MEDITERRÁNEO",
+            "visitante": "CV ALTAMIRA VLC DANA",
+            "res": {
+              "l": 1,
+              "v": 3
+            },
+            "sets": [
+              "25-27",
+              "22-25",
+              "25-16",
+              "23-25"
+            ],
+            "campo": "PAB. PABLO HERRERA (CS)"
+          },
+          {
+            "jornada": "7",
+            "fecha": "2026-11-24",
+            "hora": "19:15",
+            "local": "PED CHESTE",
+            "visitante": "CV VINARÒS",
+            "res": {
+              "l": 3,
+              "v": 1
+            },
+            "sets": [
+              "25-15",
+              "22-25",
+              "25-23",
+              "25-23"
+            ],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "7",
+            "fecha": "2027-01-10",
+            "hora": "18:00",
+            "local": "CV CATARROJA HIDRA",
+            "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. COLEGIO LARRODÉ (CATARROJA)"
+          },
+          {
+            "jornada": "8",
+            "fecha": "2026-11-26",
+            "hora": "20:00",
+            "local": "ORBOLUX CVTORRENT",
+            "visitante": "PED CHESTE",
+            "res": {
+              "l": 3,
+              "v": 1
+            },
+            "sets": [
+              "25-21",
+              "16-25",
+              "25-17",
+              "25-20"
+            ],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "8",
+            "fecha": "2026-11-28",
+            "hora": "16:00",
+            "local": "VISCOCONFORT NOU ALGEMESÍ",
+            "visitante": "BLU VOLLEY MAS CAMARENA",
+            "res": {
+              "l": 3,
+              "v": 2
+            },
+            "sets": [
+              "17-25",
+              "25-21",
+              "21-25",
+              "25-21",
+              "16-14"
+            ],
+            "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+          },
+          {
+            "jornada": "8",
+            "fecha": "2026-11-28",
+            "hora": "16:00",
+            "local": "VOLEY QUART",
+            "visitante": "CV PICASSENT",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-9",
+              "25-12",
+              "25-23"
+            ],
+            "campo": "PAB.MUN. QUART POBLET"
+          },
+          {
+            "jornada": "8",
+            "fecha": "2026-11-28",
+            "hora": "17:00",
+            "local": "CV CID CAMPEADOR - A",
+            "visitante": "CV CAMP DE TURIA",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-14",
+              "25-17",
+              "27-25"
+            ],
+            "campo": "IES CID CAMPEADOR (VALENCIA)"
+          },
+          {
+            "jornada": "8",
+            "fecha": "2026-11-29",
+            "hora": "10:00",
+            "local": "CV VINARÒS",
+            "visitante": "CV MEDITERRÁNEO",
+            "res": {
+              "l": 3,
+              "v": 1
+            },
+            "sets": [
+              "25-20",
+              "25-23",
+              "24-26",
+              "25-22"
+            ],
+            "campo": "PAB.MUN. VINARÒS"
+          },
+          {
+            "jornada": "8",
+            "fecha": "2026-11-29",
+            "hora": "12:00",
+            "local": "CV ALTAMIRA VLC DANA",
+            "visitante": "CV CATARROJA HIDRA",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-9",
+              "25-15",
+              "26-24"
+            ],
+            "campo": "PAB. DE LA FUENSANTA (P.CENTRAL) (VALENCIA)"
+          },
+          {
+            "jornada": "9",
+            "fecha": "2026-12-10",
+            "hora": "20:00",
+            "local": "PED CHESTE",
+            "visitante": "VOLEY QUART",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-12",
+              "25-17",
+              "25-22"
+            ],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "9",
+            "fecha": "2026-12-12",
+            "hora": "20:00",
+            "local": "CV CATARROJA HIDRA",
+            "visitante": "CV VINARÒS",
+            "res": {
+              "l": 1,
+              "v": 3
+            },
+            "sets": [
+              "27-25",
+              "15-25",
+              "15-25",
+              "21-25"
+            ],
+            "campo": "PAV. COLEGIO LARRODÉ (CATARROJA)"
+          },
+          {
+            "jornada": "9",
+            "fecha": "2026-12-13",
+            "hora": "12:00",
+            "local": "BLU VOLLEY MAS CAMARENA",
+            "visitante": "CV CAMP DE TURIA",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "20-25",
+              "28-30",
+              "14-25"
+            ],
+            "campo": "RESORT MAS CAMARENA (PISTA 2)"
+          },
+          {
+            "jornada": "9",
+            "fecha": "2026-12-13",
+            "hora": "12:30",
+            "local": "VISCOCONFORT NOU ALGEMESÍ",
+            "visitante": "CV ALTAMIRA VLC DANA",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "8-25",
+              "18-25",
+              "11-25"
+            ],
+            "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+          },
+          {
+            "jornada": "9",
+            "fecha": "2026-12-13",
+            "hora": "16:00",
+            "local": "CV MEDITERRÁNEO",
+            "visitante": "ORBOLUX CVTORRENT",
+            "res": {
+              "l": 3,
+              "v": 1
+            },
+            "sets": [
+              "25-20",
+              "25-19",
+              "24-26",
+              "25-16"
+            ],
+            "campo": "PAB. PABLO HERRERA (CS)"
+          },
+          {
+            "jornada": "9",
+            "fecha": "2027-01-17",
+            "hora": "12:00",
+            "local": "CV PICASSENT",
+            "visitante": "CV CID CAMPEADOR - A",
+            "res": null,
+            "sets": [],
+            "campo": "GIMNASIO POLID. MUN. PICASSENT"
+          },
+          {
+            "jornada": "10",
+            "fecha": "2026-12-19",
+            "hora": "16:00",
+            "local": "VOLEY QUART",
+            "visitante": "CV MEDITERRÁNEO",
+            "res": {
+              "l": 3,
+              "v": 1
+            },
+            "sets": [
+              "25-14",
+              "18-25",
+              "25-16",
+              "25-17"
+            ],
+            "campo": "PAB.MUN. QUART POBLET"
+          },
+          {
+            "jornada": "10",
+            "fecha": "2026-12-19",
+            "hora": "17:30",
+            "local": "ORBOLUX CVTORRENT",
+            "visitante": "CV CATARROJA HIDRA",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-17",
+              "25-17",
+              "25-7"
+            ],
+            "campo": "C.E. TOLL L,ALBERCA (TORRENT) PISTA 1"
+          },
+          {
+            "jornada": "10",
+            "fecha": "2026-12-20",
+            "hora": "12:30",
+            "local": "CV VINARÒS",
+            "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+            "res": {
+              "l": 3,
+              "v": 0
+            },
+            "sets": [
+              "25-14",
+              "25-20",
+              "25-10"
+            ],
+            "campo": "PAB.MUN. VINARÒS"
+          },
+          {
+            "jornada": "10",
+            "fecha": "2026-12-20",
+            "hora": "16:00",
+            "local": "BLU VOLLEY MAS CAMARENA",
+            "visitante": "CV ALTAMIRA VLC DANA",
+            "res": {
+              "l": 0,
+              "v": 3
+            },
+            "sets": [
+              "15-25",
+              "10-25",
+              "12-25"
+            ],
+            "campo": "RESORT MAS CAMARENA (PISTA 3)"
+          },
+          {
+            "jornada": "10",
+            "fecha": "2027-01-10",
+            "hora": "17:00",
+            "local": "CV CAMP DE TURIA",
+            "visitante": "CV PICASSENT",
+            "res": null,
+            "sets": [],
+            "campo": "POLIDEPORTIVO L,ELIANA"
+          },
+          {
+            "jornada": "10",
+            "fecha": "2027-01-12",
+            "hora": "20:00",
+            "local": "CV CID CAMPEADOR - A",
+            "visitante": "PED CHESTE",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "11",
+            "fecha": "2027-01-07",
+            "hora": "20:00",
+            "local": "PED CHESTE",
+            "visitante": "CV CAMP DE TURIA",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "11",
+            "fecha": "2027-01-09",
+            "hora": "16:00",
+            "local": "VISCOCONFORT NOU ALGEMESÍ",
+            "visitante": "ORBOLUX CVTORRENT",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+          },
+          {
+            "jornada": "11",
+            "fecha": "2027-01-09",
+            "hora": "17:00",
+            "local": "CV MEDITERRÁNEO",
+            "visitante": "CV CID CAMPEADOR - A",
+            "res": null,
+            "sets": [],
+            "campo": "PAB. PABLO HERRERA (PISTA MAR) (P.3)"
+          },
+          {
+            "jornada": "11",
+            "fecha": "2027-01-09",
+            "hora": "18:00",
+            "local": "CV PICASSENT",
+            "visitante": "BLU VOLLEY MAS CAMARENA",
+            "res": null,
+            "sets": [],
+            "campo": "GIMNASIO POLID. MUN. PICASSENT"
+          },
+          {
+            "jornada": "11",
+            "fecha": "2027-01-10",
+            "hora": "13:00",
+            "local": "CV ALTAMIRA VLC DANA",
+            "visitante": "CV VINARÒS",
+            "res": null,
+            "sets": [],
+            "campo": "PAB. DE LA FUENSANTA (P.CENTRAL) (VALENCIA)"
+          },
+          {
+            "jornada": "11",
+            "fecha": "2027-02-21",
+            "hora": "13:00",
+            "local": "CV CATARROJA HIDRA",
+            "visitante": "VOLEY QUART",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. COLEGIO LARRODÉ (CATARROJA)"
+          },
+          {
+            "jornada": "12",
+            "fecha": "2027-01-14",
+            "hora": "20:00",
+            "local": "PED CHESTE",
+            "visitante": "CV PICASSENT",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "12",
+            "fecha": "2027-01-16",
+            "hora": "16:00",
+            "local": "VISCOCONFORT NOU ALGEMESÍ",
+            "visitante": "VOLEY QUART",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+          },
+          {
+            "jornada": "12",
+            "fecha": "2027-01-16",
+            "hora": "19:00",
+            "local": "CV MEDITERRÁNEO",
+            "visitante": "CV CAMP DE TURIA",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. CIUTAT ESPORTIVA (CS)"
+          },
+          {
+            "jornada": "12",
+            "fecha": "2027-01-16",
+            "hora": "20:00",
+            "local": "CV CATARROJA HIDRA",
+            "visitante": "CV CID CAMPEADOR - A",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. COLEGIO LARRODÉ (CATARROJA)"
+          },
+          {
+            "jornada": "12",
+            "fecha": "2027-01-17",
+            "hora": "12:00",
+            "local": "CV VINARÒS",
+            "visitante": "BLU VOLLEY MAS CAMARENA",
+            "res": null,
+            "sets": [],
+            "campo": "PAB.MUN. VINARÒS"
+          },
+          {
+            "jornada": "12",
+            "fecha": "2027-01-17",
+            "hora": "12:00",
+            "local": "CV ALTAMIRA VLC DANA",
+            "visitante": "ORBOLUX CVTORRENT",
+            "res": null,
+            "sets": [],
+            "campo": "PAB. DE LA FUENSANTA (P.CENTRAL) (VALENCIA)"
+          },
+          {
+            "jornada": "13",
+            "fecha": "2027-01-21",
+            "hora": "20:00",
+            "local": "BLU VOLLEY MAS CAMARENA",
+            "visitante": "PED CHESTE",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "13",
+            "fecha": "2027-01-23",
+            "hora": "16:00",
+            "local": "VOLEY QUART",
+            "visitante": "CV ALTAMIRA VLC DANA",
+            "res": null,
+            "sets": [],
+            "campo": "PAB.MUN. QUART POBLET"
+          },
+          {
+            "jornada": "13",
+            "fecha": "2027-01-23",
+            "hora": "17:30",
+            "local": "ORBOLUX CVTORRENT",
+            "visitante": "CV VINARÒS",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. TOLL L,ALBERCA (TORRENT) PISTA 3"
+          },
+          {
+            "jornada": "13",
+            "fecha": "2027-01-23",
+            "hora": "18:00",
+            "local": "CV PICASSENT",
+            "visitante": "CV MEDITERRÁNEO",
+            "res": null,
+            "sets": [],
+            "campo": "GIMNASIO POLID. MUN. PICASSENT"
+          },
+          {
+            "jornada": "13",
+            "fecha": "2027-01-23",
+            "hora": "18:00",
+            "local": "CV CID CAMPEADOR - A",
+            "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+            "res": null,
+            "sets": [],
+            "campo": "P.E. RAMIRO JOVER (VAL)"
+          },
+          {
+            "jornada": "13",
+            "fecha": "2027-01-24",
+            "hora": "19:00",
+            "local": "CV CAMP DE TURIA",
+            "visitante": "CV CATARROJA HIDRA",
+            "res": null,
+            "sets": [],
+            "campo": "POLIDEPORTIVO L,ELIANA"
+          },
+          {
+            "jornada": "14",
+            "fecha": "2027-01-28",
+            "hora": "20:00",
+            "local": "CV MEDITERRÁNEO",
+            "visitante": "PED CHESTE",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "14",
+            "fecha": "2027-01-30",
+            "hora": "16:00",
+            "local": "CV ALTAMIRA VLC DANA",
+            "visitante": "CV CID CAMPEADOR - A",
+            "res": null,
+            "sets": [],
+            "campo": "PAB. DE LA FUENSANTA (P.CENTRAL) (VALENCIA)"
+          },
+          {
+            "jornada": "14",
+            "fecha": "2027-01-30",
+            "hora": "16:00",
+            "local": "VISCOCONFORT NOU ALGEMESÍ",
+            "visitante": "CV CAMP DE TURIA",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+          },
+          {
+            "jornada": "14",
+            "fecha": "2027-01-30",
+            "hora": "17:30",
+            "local": "ORBOLUX CVTORRENT",
+            "visitante": "BLU VOLLEY MAS CAMARENA",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. TOLL L,ALBERCA (TORRENT) PISTA 3"
+          },
+          {
+            "jornada": "14",
+            "fecha": "2027-02-14",
+            "hora": "09:00",
+            "local": "CV CATARROJA HIDRA",
+            "visitante": "CV PICASSENT",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. COLEGIO LARRODÉ (CATARROJA)"
+          },
+          {
+            "jornada": "14",
+            "fecha": "2027-03-07",
+            "hora": "13:30",
+            "local": "CV VINARÒS",
+            "visitante": "VOLEY QUART",
+            "res": null,
+            "sets": [],
+            "campo": "PAB.MUN. VINARÒS"
+          },
+          {
+            "jornada": "15",
+            "fecha": "2027-02-11",
+            "hora": "20:00",
+            "local": "PED CHESTE",
+            "visitante": "CV CATARROJA HIDRA",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "15",
+            "fecha": "2027-02-13",
+            "hora": "16:00",
+            "local": "VOLEY QUART",
+            "visitante": "ORBOLUX CVTORRENT",
+            "res": null,
+            "sets": [],
+            "campo": "PAB.MUN. QUART POBLET"
+          },
+          {
+            "jornada": "15",
+            "fecha": "2027-02-13",
+            "hora": "18:00",
+            "local": "CV PICASSENT",
+            "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+            "res": null,
+            "sets": [],
+            "campo": "GIMNASIO POLID. MUN. PICASSENT"
+          },
+          {
+            "jornada": "15",
+            "fecha": "2027-02-14",
+            "hora": "12:00",
+            "local": "BLU VOLLEY MAS CAMARENA",
+            "visitante": "CV MEDITERRÁNEO",
+            "res": null,
+            "sets": [],
+            "campo": "RESORT MAS CAMARENA (PISTA 2)"
+          },
+          {
+            "jornada": "15",
+            "fecha": "2027-02-14",
+            "hora": "13:00",
+            "local": "CV CID CAMPEADOR - A",
+            "visitante": "CV VINARÒS",
+            "res": null,
+            "sets": [],
+            "campo": "IES CID CAMPEADOR (VALENCIA)"
+          },
+          {
+            "jornada": "15",
+            "fecha": "2027-02-14",
+            "hora": "19:00",
+            "local": "CV CAMP DE TURIA",
+            "visitante": "CV ALTAMIRA VLC DANA",
+            "res": null,
+            "sets": [],
+            "campo": "POLIDEPORTIVO L,ELIANA"
+          },
+          {
+            "jornada": "16",
+            "fecha": "2027-01-30",
+            "hora": "16:00",
+            "local": "VISCOCONFORT NOU ALGEMESÍ",
+            "visitante": "PED CHESTE",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "16",
+            "fecha": "2027-02-20",
+            "hora": "16:00",
+            "local": "VOLEY QUART",
+            "visitante": "BLU VOLLEY MAS CAMARENA",
+            "res": null,
+            "sets": [],
+            "campo": "PAB.MUN. QUART POBLET"
+          },
+          {
+            "jornada": "16",
+            "fecha": "2027-02-20",
+            "hora": "18:00",
+            "local": "CV ALTAMIRA VLC DANA",
+            "visitante": "CV PICASSENT",
+            "res": null,
+            "sets": [],
+            "campo": "PAB. DE LA FUENSANTA (P.CENTRAL) (VALENCIA)"
+          },
+          {
+            "jornada": "16",
+            "fecha": "2027-02-20",
+            "hora": "20:00",
+            "local": "ORBOLUX CVTORRENT",
+            "visitante": "CV CID CAMPEADOR - A",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. TOLL L,ALBERCA (TORRENT) PISTA 3"
+          },
+          {
+            "jornada": "16",
+            "fecha": "2027-02-20",
+            "hora": "20:00",
+            "local": "CV CATARROJA HIDRA",
+            "visitante": "CV MEDITERRÁNEO",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. COLEGIO LARRODÉ (CATARROJA)"
+          },
+          {
+            "jornada": "16",
+            "fecha": "2027-02-21",
+            "hora": "10:00",
+            "local": "CV VINARÒS",
+            "visitante": "CV CAMP DE TURIA",
+            "res": null,
+            "sets": [],
+            "campo": "PAB.MUN. VINARÒS"
+          },
+          {
+            "jornada": "17",
+            "fecha": "2027-02-25",
+            "hora": "20:00",
+            "local": "PED CHESTE",
+            "visitante": "CV ALTAMIRA VLC DANA",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "17",
+            "fecha": "2027-02-27",
+            "hora": "19:00",
+            "local": "CV MEDITERRÁNEO",
+            "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+            "res": null,
+            "sets": [],
+            "campo": "PAB. PABLO HERRERA (PISTA CASTELLON) (P.1)"
+          },
+          {
+            "jornada": "17",
+            "fecha": "2027-02-27",
+            "hora": "19:00",
+            "local": "CV CID CAMPEADOR - A",
+            "visitante": "VOLEY QUART",
+            "res": null,
+            "sets": [],
+            "campo": "IES CID CAMPEADOR (VALENCIA)"
+          },
+          {
+            "jornada": "17",
+            "fecha": "2027-02-28",
+            "hora": "12:00",
+            "local": "CV PICASSENT",
+            "visitante": "CV VINARÒS",
+            "res": null,
+            "sets": [],
+            "campo": "GIMNASIO POLID. MUN. PICASSENT"
+          },
+          {
+            "jornada": "17",
+            "fecha": "2027-02-28",
+            "hora": "16:00",
+            "local": "BLU VOLLEY MAS CAMARENA",
+            "visitante": "CV CATARROJA HIDRA",
+            "res": null,
+            "sets": [],
+            "campo": "RESORT MAS CAMARENA (PISTA 3)"
+          },
+          {
+            "jornada": "17",
+            "fecha": "2027-02-28",
+            "hora": "19:00",
+            "local": "CV CAMP DE TURIA",
+            "visitante": "ORBOLUX CVTORRENT",
+            "res": null,
+            "sets": [],
+            "campo": "POLIDEPORTIVO L,ELIANA"
+          },
+          {
+            "jornada": "18",
+            "fecha": "2027-03-04",
+            "hora": "20:00",
+            "local": "CV VINARÒS",
+            "visitante": "PED CHESTE",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "18",
+            "fecha": "2027-03-06",
+            "hora": "16:00",
+            "local": "VOLEY QUART",
+            "visitante": "CV CAMP DE TURIA",
+            "res": null,
+            "sets": [],
+            "campo": "PAB.MUN. QUART POBLET"
+          },
+          {
+            "jornada": "18",
+            "fecha": "2027-03-06",
+            "hora": "17:30",
+            "local": "ORBOLUX CVTORRENT",
+            "visitante": "CV PICASSENT",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. TOLL L,ALBERCA (TORRENT) PISTA 3"
+          },
+          {
+            "jornada": "18",
+            "fecha": "2027-03-06",
+            "hora": "18:00",
+            "local": "VISCOCONFORT NOU ALGEMESÍ",
+            "visitante": "CV CATARROJA HIDRA",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+          },
+          {
+            "jornada": "18",
+            "fecha": "2027-03-07",
+            "hora": "12:00",
+            "local": "CV ALTAMIRA VLC DANA",
+            "visitante": "CV MEDITERRÁNEO",
+            "res": null,
+            "sets": [],
+            "campo": "PAB. DE LA FUENSANTA (P.CENTRAL) (VALENCIA)"
+          },
+          {
+            "jornada": "18",
+            "fecha": "2027-03-07",
+            "hora": "13:00",
+            "local": "CV CID CAMPEADOR - A",
+            "visitante": "BLU VOLLEY MAS CAMARENA",
+            "res": null,
+            "sets": [],
+            "campo": "IES CID CAMPEADOR (VALENCIA)"
+          },
+          {
+            "jornada": "19",
+            "fecha": "2027-03-11",
+            "hora": "20:00",
+            "local": "PED CHESTE",
+            "visitante": "ORBOLUX CVTORRENT",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "19",
+            "fecha": "2027-03-13",
+            "hora": "18:00",
+            "local": "CV PICASSENT",
+            "visitante": "VOLEY QUART",
+            "res": null,
+            "sets": [],
+            "campo": "GIMNASIO POLID. MUN. PICASSENT"
+          },
+          {
+            "jornada": "19",
+            "fecha": "2027-03-13",
+            "hora": "20:00",
+            "local": "CV CATARROJA HIDRA",
+            "visitante": "CV ALTAMIRA VLC DANA",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. COLEGIO LARRODÉ (CATARROJA)"
+          },
+          {
+            "jornada": "19",
+            "fecha": "2027-03-14",
+            "hora": "12:00",
+            "local": "BLU VOLLEY MAS CAMARENA",
+            "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+            "res": null,
+            "sets": [],
+            "campo": "RESORT MAS CAMARENA (PISTA 2)"
+          },
+          {
+            "jornada": "19",
+            "fecha": "2027-03-14",
+            "hora": "19:00",
+            "local": "CV CAMP DE TURIA",
+            "visitante": "CV CID CAMPEADOR - A",
+            "res": null,
+            "sets": [],
+            "campo": "POLIDEPORTIVO L,ELIANA"
+          },
+          {
+            "jornada": "19",
+            "fecha": "2027-04-03",
+            "hora": "17:00",
+            "local": "CV MEDITERRÁNEO",
+            "visitante": "CV VINARÒS",
+            "res": null,
+            "sets": [],
+            "campo": "PAB. PABLO HERRERA (PISTA CASTELLON) (P.1)"
+          },
+          {
+            "jornada": "20",
+            "fecha": "2027-03-18",
+            "hora": "00:00",
+            "local": "VOLEY QUART",
+            "visitante": "PED CHESTE",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "20",
+            "fecha": "2027-03-20",
+            "hora": "17:30",
+            "local": "ORBOLUX CVTORRENT",
+            "visitante": "CV MEDITERRÁNEO",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. TOLL L,ALBERCA (TORRENT) PISTA 3"
+          },
+          {
+            "jornada": "20",
+            "fecha": "2027-03-21",
+            "hora": "12:00",
+            "local": "CV VINARÒS",
+            "visitante": "CV CATARROJA HIDRA",
+            "res": null,
+            "sets": [],
+            "campo": "PAB.MUN. VINARÒS"
+          },
+          {
+            "jornada": "20",
+            "fecha": "2027-03-21",
+            "hora": "12:00",
+            "local": "CV ALTAMIRA VLC DANA",
+            "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+            "res": null,
+            "sets": [],
+            "campo": "PAB. DE LA FUENSANTA (P.CENTRAL) (VALENCIA)"
+          },
+          {
+            "jornada": "20",
+            "fecha": "2027-03-21",
+            "hora": "13:00",
+            "local": "CV CID CAMPEADOR - A",
+            "visitante": "CV PICASSENT",
+            "res": null,
+            "sets": [],
+            "campo": "IES CID CAMPEADOR (VALENCIA)"
+          },
+          {
+            "jornada": "20",
+            "fecha": "2027-03-21",
+            "hora": "19:00",
+            "local": "CV CAMP DE TURIA",
+            "visitante": "BLU VOLLEY MAS CAMARENA",
+            "res": null,
+            "sets": [],
+            "campo": "POLIDEPORTIVO L,ELIANA"
+          },
+          {
+            "jornada": "21",
+            "fecha": "2027-04-08",
+            "hora": "20:00",
+            "local": "PED CHESTE",
+            "visitante": "CV CID CAMPEADOR - A",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "21",
+            "fecha": "2027-04-10",
+            "hora": "16:00",
+            "local": "VISCOCONFORT NOU ALGEMESÍ",
+            "visitante": "CV VINARÒS",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+          },
+          {
+            "jornada": "21",
+            "fecha": "2027-04-10",
+            "hora": "17:00",
+            "local": "CV MEDITERRÁNEO",
+            "visitante": "VOLEY QUART",
+            "res": null,
+            "sets": [],
+            "campo": "PAB. PABLO HERRERA (CS)"
+          },
+          {
+            "jornada": "21",
+            "fecha": "2027-04-10",
+            "hora": "18:00",
+            "local": "CV PICASSENT",
+            "visitante": "CV CAMP DE TURIA",
+            "res": null,
+            "sets": [],
+            "campo": "GIMNASIO POLID. MUN. PICASSENT"
+          },
+          {
+            "jornada": "21",
+            "fecha": "2027-04-10",
+            "hora": "20:00",
+            "local": "CV CATARROJA HIDRA",
+            "visitante": "ORBOLUX CVTORRENT",
+            "res": null,
+            "sets": [],
+            "campo": "PAV. COLEGIO LARRODÉ (CATARROJA)"
+          },
+          {
+            "jornada": "21",
+            "fecha": "2027-04-11",
+            "hora": "12:00",
+            "local": "CV ALTAMIRA VLC DANA",
+            "visitante": "BLU VOLLEY MAS CAMARENA",
+            "res": null,
+            "sets": [],
+            "campo": "PAB. DE LA FUENSANTA (P.CENTRAL) (VALENCIA)"
+          },
+          {
+            "jornada": "22",
+            "fecha": "2027-04-16",
+            "hora": "20:00",
+            "local": "CV CAMP DE TURIA",
+            "visitante": "PED CHESTE",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. CHESTE"
+          },
+          {
+            "jornada": "22",
+            "fecha": "2027-04-17",
+            "hora": "16:00",
+            "local": "VOLEY QUART",
+            "visitante": "CV CATARROJA HIDRA",
+            "res": null,
+            "sets": [],
+            "campo": "PAB.MUN. QUART POBLET"
+          },
+          {
+            "jornada": "22",
+            "fecha": "2027-04-17",
+            "hora": "17:30",
+            "local": "ORBOLUX CVTORRENT",
+            "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+            "res": null,
+            "sets": [],
+            "campo": "C.E. TOLL L,ALBERCA (TORRENT) PISTA 1"
+          },
+          {
+            "jornada": "22",
+            "fecha": "2027-04-17",
+            "hora": "19:00",
+            "local": "CV CID CAMPEADOR - A",
+            "visitante": "CV MEDITERRÁNEO",
+            "res": null,
+            "sets": [],
+            "campo": "IES CID CAMPEADOR (VALENCIA)"
+          },
+          {
+            "jornada": "22",
+            "fecha": "2027-04-18",
+            "hora": "12:00",
+            "local": "BLU VOLLEY MAS CAMARENA",
+            "visitante": "CV PICASSENT",
+            "res": null,
+            "sets": [],
+            "campo": "RESORT MAS CAMARENA (PISTA 2)"
+          },
+          {
+            "jornada": "22",
+            "fecha": "2027-04-18",
+            "hora": "12:00",
+            "local": "CV VINARÒS",
+            "visitante": "CV ALTAMIRA VLC DANA",
+            "res": null,
+            "sets": [],
+            "campo": "PAB.MUN. VINARÒS"
           }
         ]
       }
