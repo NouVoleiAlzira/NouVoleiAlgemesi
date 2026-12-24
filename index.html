@@ -57,6 +57,37 @@ td.pt{font-weight:800}
 .caja{background:var(--bg);border:1px solid var(--borde);border-radius:14px;padding:16px;width:min(720px,100%);margin-top:20px}
 .caja h2{margin:0 0 10px;font-size:18px}
 .acciones{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+.bloque{background:var(--card);border:1px solid var(--borde);border-radius:14px;padding:14px;margin-bottom:12px}
+.bloque h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+.bloque h3 .contador{font-size:12px;background:rgba(233,238,250,.12);border-radius:999px;padding:2px 8px}
+.bloque p{margin:2px 0 0;color:var(--txt2);font-size:13px}
+.bloque label{display:block;font-size:13px;color:var(--txt2);margin:10px 0 4px}
+.cab-bloque{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.cab-bloque > div{flex:1;min-width:0}
+.cab-bloque .ico{font-size:22px}
+.rejilla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.rejilla{grid-template-columns:1fr}}
+.pequeno{padding:7px 12px;font-size:14px}
+.grande{padding:12px 18px;font-size:16px}
+.equipos{display:grid;gap:12px;margin-top:12px}
+.equipo{background:#0A1638;border:1px solid var(--borde);border-radius:12px;padding:12px}
+.equipo-cab{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.equipo-cab .num{width:26px;height:26px;border-radius:50%;background:var(--acento);color:#0D1B45;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 26px}
+.equipo-cab .titulo{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.equipo-cab .mini{padding:4px 9px;font-size:13px;border-radius:8px}
+.equipo .rejilla{grid-template-columns:1fr 1fr}
+.equipo label{margin-top:8px}
+.vacio-eq{color:var(--txt2);text-align:center;padding:16px;border:1px dashed var(--borde);border-radius:12px;margin-top:12px}
+details.ayuda{margin-top:8px;font-size:13px;color:var(--txt2)}
+details.ayuda summary{cursor:pointer}
+details.avanzado{background:transparent;border:1px dashed var(--borde)}
+details.avanzado summary{cursor:pointer;color:var(--txt2);font-size:14px}
+details.avanzado textarea{margin-top:10px}
+.barra-acciones{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--borde);margin:14px -18px -16px;padding:12px 18px;display:flex;flex-direction:column;gap:10px}
+.secundarias{display:flex;gap:8px;flex-wrap:wrap}
+.secundarias button{padding:7px 11px;font-size:14px}
+.estado{min-height:1.2em;margin:10px 0 0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -99,19 +130,61 @@ td.pt{font-weight:800}
     </div>
 
     <div id="cfgPanel" hidden>
-      <p class="aviso">Aquí se editan los equipos. <b>Guardar para todos</b> escribe el cambio en el repositorio y lanza la actualización de partidos.</p>
-      <label for="cfgToken" class="aviso">Token de GitHub (solo se guarda en este navegador)</label>
-      <input id="cfgToken" type="password" autocomplete="off" placeholder="github_pat_…">
-      <p class="aviso">Crea el token en GitHub › Settings › Developer settings › Fine-grained tokens, con acceso <b>solo a este repositorio</b>, permisos <b>Contents: Read and write</b> y <b>Actions: Read and write</b>, y una fecha de caducidad.</p>
-      <textarea id="cfgTexto" spellcheck="false"></textarea>
-      <p class="aviso" id="cfgEstado"></p>
-      <div class="acciones">
-        <button type="button" id="btnGuardar" class="primario">Guardar para todos</button>
-        <button type="button" id="btnActualizar">Actualizar partidos ahora</button>
-        <button type="button" id="btnComprobar">Comprobar</button>
-        <button type="button" id="btnDescargar">Descargar copia</button>
-        <button type="button" id="btnRecargar">Volver a cargar</button>
-        <button type="button" data-cerrar>Cerrar</button>
+      <section class="bloque">
+        <div class="cab-bloque"><span class="ico">🔑</span><div><h3>Conexión con GitHub</h3><p>Solo se guarda en este navegador.</p></div></div>
+        <label for="cfgToken">Token de GitHub</label>
+        <input id="cfgToken" type="password" autocomplete="off" placeholder="github_pat_…">
+        <details class="ayuda"><summary>¿Cómo creo el token?</summary>
+          <p>GitHub › Settings › Developer settings › Fine-grained tokens. Acceso <b>solo a este repositorio</b>, permisos <b>Contents: Read and write</b> y <b>Actions: Read and write</b>, y una fecha de caducidad.</p>
+        </details>
+      </section>
+
+      <section class="bloque">
+        <div class="cab-bloque"><span class="ico">🏐</span><div><h3>Club y horario</h3><p>Cuándo se actualiza cada día.</p></div></div>
+        <div class="rejilla">
+          <div>
+            <label for="cfgClub">Nombre del club</label>
+            <input id="cfgClub" type="text" maxlength="80" placeholder="Nou Vòlei Alzira">
+          </div>
+          <div>
+            <label for="cfgHora">Hora de actualización</label>
+            <select id="cfgHora"></select>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloque">
+        <div class="cab-bloque">
+          <span class="ico">👥</span>
+          <div><h3>Equipos <span class="contador" id="cfgContador">0</span></h3><p>Cada equipo lee su PDF de la federación.</p></div>
+          <button type="button" id="btnNuevoEquipo" class="primario pequeno">+ Añadir</button>
+        </div>
+        <div id="cfgEquipos" class="equipos"></div>
+        <datalist id="listaCategorias">
+          <option value="Prebenjamín"><option value="Benjamín"><option value="Alevín"><option value="Infantil">
+          <option value="Cadete"><option value="Juvenil"><option value="Junior"><option value="Senior">
+          <option value="Senior Femenino"><option value="Senior Masculino"><option value="Veteranas"><option value="Mixto">
+        </datalist>
+      </section>
+
+      <details class="bloque avanzado">
+        <summary>Ver como texto (avanzado)</summary>
+        <textarea id="cfgTexto" spellcheck="false"></textarea>
+        <p class="aviso">Si editas aquí, pulsa «Aplicar texto» para pasarlo al formulario.</p>
+        <div class="acciones"><button type="button" id="btnAplicarTexto">Aplicar texto</button></div>
+      </details>
+
+      <p class="aviso estado" id="cfgEstado" role="status"></p>
+
+      <div class="barra-acciones">
+        <button type="button" id="btnGuardar" class="primario grande">Guardar para todos</button>
+        <div class="secundarias">
+          <button type="button" id="btnActualizar">Actualizar partidos ahora</button>
+          <button type="button" id="btnComprobar">Comprobar</button>
+          <button type="button" id="btnDescargar">Descargar copia</button>
+          <button type="button" id="btnRecargar">Volver a cargar</button>
+          <button type="button" data-cerrar>Cerrar</button>
+        </div>
       </div>
     </div>
   </div>
@@ -301,7 +374,7 @@ td.pt{font-weight:800}
         if (!r.ok) throw new Error(r.status);
         texto = await r.text();
       }
-      $("cfgTexto").value = JSON.stringify(JSON.parse(texto), null, 2);
+      cargarEnFormulario(JSON.stringify(JSON.parse(texto), null, 2));
       $("cfgEstado").textContent = tokenGuardado() ? "Cargado del repositorio." : "Cargado (modo solo lectura: falta el token para guardar).";
     } catch (e) {
       $("cfgEstado").textContent = "No se pudo leer equipos.json: " + e.message;
@@ -318,6 +391,7 @@ td.pt{font-weight:800}
     try {
       $("cfgEstado").textContent = "Guardando en GitHub…";
       const actual = await api(`/contents/${FICHERO}`);            // versión actual (sha) para no pisar cambios ajenos
+      sincronizarDesdeCampos();
       const contenido = $("cfgTexto").value.trim() + "\n";
       await api(`/contents/${FICHERO}`, {
         method: "PUT",
@@ -355,26 +429,110 @@ td.pt{font-weight:800}
     }
   }
 
-  function comprobar() {
+  // ---------- Formulario de equipos (el modelo se guarda en el textarea oculto) ----------
+  const HORAS = Array.from({ length: 24 }, (_, h) => h);
+  let modelo = { club: "", hora: 8, equipos: [] };
+
+  function leerModelo() {
     try {
-      const c = JSON.parse($("cfgTexto").value);
-      if (!Array.isArray(c.equipos)) throw new Error("Falta la lista «equipos».");
-      const errores = [];
-      c.equipos.forEach((e, i) => {
-        if (!e.nombre) errores.push(`Equipo ${i + 1}: falta el nombre para el club.`);
-        if (!e.nombrePdf) errores.push(`Equipo ${i + 1}: falta el nombre tal como sale en el PDF.`);
-        if (!/^https:\/\//.test(e.pdfUrl || "")) errores.push(`Equipo ${i + 1}: la URL del PDF debe empezar por https://`);
-      });
-      if (c.hora != null && !(Number.isInteger(c.hora) && c.hora >= 0 && c.hora <= 23)) errores.push("«hora» debe ser un número entre 0 y 23.");
-      $("cfgEstado").textContent = errores.length ? errores.join(" ") : "Correcto. Ya puedes descargarlo.";
-      $("cfgEstado").className = errores.length ? "aviso error" : "aviso";
-      return !errores.length;
-    } catch (e) {
-      $("cfgEstado").textContent = "Error en el formato: " + e.message;
-      $("cfgEstado").className = "aviso error";
-      return false;
-    }
+      const c = JSON.parse($("cfgTexto").value || "{}");
+      return { club: c.club || "", hora: Number.isInteger(c.hora) ? c.hora : 8, equipos: Array.isArray(c.equipos) ? c.equipos : [] };
+    } catch (e) { return null; }
   }
+  function escribirModelo() {
+    const orden = { club: modelo.club, hora: modelo.hora, equipos: modelo.equipos.map(e => ({ nombre: e.nombre || "", nombrePdf: e.nombrePdf || "", categoria: e.categoria || "", pdfUrl: e.pdfUrl || "" })) };
+    $("cfgTexto").value = JSON.stringify(orden, null, 2);
+  }
+  function pintarFormulario() {
+    $("cfgClub").value = modelo.club;
+    $("cfgHora").innerHTML = HORAS.map(h => `<option value="${h}"${h === modelo.hora ? " selected" : ""}>${String(h).padStart(2, "0")}:00</option>`).join("");
+    $("cfgContador").textContent = modelo.equipos.length;
+    const cont = $("cfgEquipos");
+    if (!modelo.equipos.length) {
+      cont.innerHTML = `<div class="vacio-eq">Todavía no hay equipos. Pulsa «+ Añadir».</div>`;
+      return;
+    }
+    cont.innerHTML = modelo.equipos.map((e, i) => `
+      <article class="equipo" data-i="${i}">
+        <div class="equipo-cab">
+          <span class="num">${i + 1}</span>
+          <span class="titulo">${esc(e.nombre) || "Sin nombre"}</span>
+          <button type="button" class="mini" data-accion="subir" data-i="${i}" aria-label="Subir" ${i === 0 ? "disabled" : ""}>▲</button>
+          <button type="button" class="mini" data-accion="bajar" data-i="${i}" aria-label="Bajar" ${i === modelo.equipos.length - 1 ? "disabled" : ""}>▼</button>
+          <button type="button" class="mini peligro" data-accion="borrar" data-i="${i}" aria-label="Eliminar equipo">Eliminar</button>
+        </div>
+        <div class="rejilla">
+          <div>
+            <label>Nombre para el club</label>
+            <input data-campo="nombre" value="${esc(e.nombre)}" placeholder="Nou Vòlei Alzira Infantil" maxlength="80">
+          </div>
+          <div>
+            <label>Categoría</label>
+            <input data-campo="categoria" list="listaCategorias" value="${esc(e.categoria)}" placeholder="Elige o escribe" maxlength="40">
+          </div>
+          <div>
+            <label>Nombre tal como sale en el PDF</label>
+            <input data-campo="nombrePdf" value="${esc(e.nombrePdf)}" placeholder="NOU VOLEI ALZIRA" maxlength="80">
+          </div>
+          <div>
+            <label>URL del PDF de la federación</label>
+            <input data-campo="pdfUrl" type="url" value="${esc(e.pdfUrl)}" placeholder="https://…">
+          </div>
+        </div>
+      </article>`).join("");
+  }
+  function cargarEnFormulario(texto) {
+    $("cfgTexto").value = texto;
+    modelo = leerModelo() || { club: "", hora: 8, equipos: [] };
+    pintarFormulario();
+  }
+  function sincronizarDesdeCampos() {
+    modelo.club = $("cfgClub").value.trim();
+    modelo.hora = Number($("cfgHora").value);
+    document.querySelectorAll("#cfgEquipos .equipo").forEach(art => {
+      const i = Number(art.dataset.i);
+      art.querySelectorAll("[data-campo]").forEach(inp => { modelo.equipos[i][inp.dataset.campo] = inp.value.trim(); });
+      const t = art.querySelector(".titulo");
+      if (t) t.textContent = modelo.equipos[i].nombre || "Sin nombre";
+    });
+    escribirModelo();
+  }
+  function nuevoEquipo() {
+    sincronizarDesdeCampos();
+    modelo.equipos.push({ nombre: "", nombrePdf: "", categoria: "", pdfUrl: "" });
+    escribirModelo();
+    pintarFormulario();
+    const ultimo = document.querySelector("#cfgEquipos .equipo:last-child [data-campo='nombre']");
+    if (ultimo) ultimo.focus();
+  }
+  function accionEquipo(accion, i) {
+    sincronizarDesdeCampos();
+    if (accion === "borrar") {
+      const e = modelo.equipos[i];
+      if (!confirm(`¿Eliminar «${e.nombre || "este equipo"}»?`)) return;
+      modelo.equipos.splice(i, 1);
+    }
+    if (accion === "subir" && i > 0) [modelo.equipos[i - 1], modelo.equipos[i]] = [modelo.equipos[i], modelo.equipos[i - 1]];
+    if (accion === "bajar" && i < modelo.equipos.length - 1) [modelo.equipos[i + 1], modelo.equipos[i]] = [modelo.equipos[i], modelo.equipos[i + 1]];
+    escribirModelo();
+    pintarFormulario();
+  }
+
+  function comprobar() {
+    sincronizarDesdeCampos();
+    const errores = [];
+    if (!modelo.equipos.length) errores.push("Añade al menos un equipo.");
+    modelo.equipos.forEach((e, i) => {
+      const n = `Equipo ${i + 1}${e.nombre ? " (" + e.nombre + ")" : ""}`;
+      if (!e.nombre) errores.push(`${n}: falta el nombre para el club.`);
+      if (!e.nombrePdf) errores.push(`${n}: falta el nombre tal como sale en el PDF.`);
+      if (!/^https:\/\//.test(e.pdfUrl || "")) errores.push(`${n}: la URL del PDF debe empezar por https://`);
+    });
+    $("cfgEstado").textContent = errores.length ? errores.join(" ") : "Todo correcto. Ya puedes guardar.";
+    $("cfgEstado").className = errores.length ? "aviso estado error" : "aviso estado";
+    return !errores.length;
+  }
+
   function descargar() {
     if (!comprobar()) return;
     const blob = new Blob([$("cfgTexto").value.trim() + "\n"], { type: "application/json" });
@@ -390,6 +548,21 @@ td.pt{font-weight:800}
   $("cfgPass").addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
   $("btnComprobar").addEventListener("click", comprobar);
   $("btnDescargar").addEventListener("click", descargar);
+  $("btnNuevoEquipo").addEventListener("click", nuevoEquipo);
+  $("btnAplicarTexto").addEventListener("click", () => {
+    const m = leerModelo();
+    if (!m) { $("cfgEstado").textContent = "El texto no es un JSON válido."; $("cfgEstado").className = "aviso estado error"; return; }
+    cargarEnFormulario($("cfgTexto").value);
+    $("cfgEstado").textContent = "Texto aplicado al formulario.";
+    $("cfgEstado").className = "aviso estado";
+  });
+  $("cfgEquipos").addEventListener("click", e => {
+    const b = e.target.closest("[data-accion]");
+    if (b && !b.disabled) accionEquipo(b.dataset.accion, Number(b.dataset.i));
+  });
+  $("cfgEquipos").addEventListener("input", () => sincronizarDesdeCampos());
+  $("cfgClub").addEventListener("input", () => sincronizarDesdeCampos());
+  $("cfgHora").addEventListener("change", () => sincronizarDesdeCampos());
   $("btnGuardar").addEventListener("click", guardarParaTodos);
   $("btnActualizar").addEventListener("click", actualizarAhora);
   $("btnRecargar").addEventListener("click", cargarEquiposJson);
