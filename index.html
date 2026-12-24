@@ -7,18 +7,20 @@
 <title>Partidos y clasificación del club</title>
 <meta name="description" content="Partidos, resultados y clasificación de los equipos del club.">
 <style>
-:root{color-scheme:dark;--bg:#0D1B45;--card:#132662;--txt:#E9EEFA;--txt2:#A9B6DA;--ok:#7BE0AB;--mal:#FF9AA5;--aviso:#FFD866;--acento:#F5A623;--borde:rgba(233,238,250,.13)}
+:root{color-scheme:dark;--bg:var(--sobre);--card:#132662;--campo:var(--campo);--cab:var(--cab);--cab-txt:#E9EEFA;--head:var(--sobre);--head-txt:#E9EEFA;--txt:#E9EEFA;--txt2:#A9B6DA;--ok:#7BE0AB;--mal:#FF9AA5;--aviso:#FFD866;--acento:#F5A623;--sobre:var(--sobre);--borde:var(--borde);--velo:rgba(233,238,250,.10);--velo2:var(--velo2);--ok-bg:var(--ok-bg);--mal-bg:var(--mal-bg);--acento-bg:var(--acento-bg)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{min-height:100vh}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--borde);padding:12px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--head);color:var(--head-txt);border-bottom:1px solid var(--borde);padding:10px 16px}
+.logo{width:48px;height:48px;border-radius:50%;background:#fff;object-fit:contain;flex:0 0 48px;box-shadow:0 0 0 2px var(--acento)}
+.marca{display:flex;align-items:center;gap:10px;flex:1;min-width:0;justify-content:center}
 .barra{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto}
-h1{font-size:19px;margin:0;flex:1;text-align:center}
+h1{font-size:19px;margin:0;text-align:center;line-height:1.1}
 button,.btn{font:inherit;color:var(--txt);background:var(--card);border:1px solid var(--borde);border-radius:10px;padding:8px 12px;cursor:pointer;text-decoration:none;display:inline-block}
-button.primario{background:var(--acento);color:#0D1B45;border-color:transparent;font-weight:700}
+button.primario{background:var(--acento);color:var(--sobre);border-color:transparent;font-weight:700}
 button.peligro{color:var(--mal)}
 button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
-select,input,textarea{font:inherit;color:var(--txt);background:#0A1638;border:1px solid var(--borde);border-radius:10px;padding:10px 12px;width:100%}
+select,input,textarea{font:inherit;color:var(--txt);background:var(--campo);border:1px solid var(--borde);border-radius:10px;padding:10px 12px;width:100%}
 select{font-weight:600}
 textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:320px}
 main{max-width:720px;margin:0 auto;padding:14px 16px 28px}
@@ -26,7 +28,7 @@ main{max-width:720px;margin:0 auto;padding:14px 16px 28px}
 .et{font-size:13px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--txt2);margin:0 0 10px}
 .tabs{display:flex;gap:8px;margin:12px 0}
 .tabs button{flex:1}
-.tabs button[aria-selected="true"]{background:var(--acento);color:#0D1B45;border-color:transparent;font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--acento);color:var(--sobre);border-color:transparent;font-weight:700}
 .fila{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--borde)}
 .fila:first-child{border-top:0}
 .fecha{font-size:14px;color:var(--txt2);line-height:1.3}
@@ -34,9 +36,9 @@ main{max-width:720px;margin:0 auto;padding:14px 16px 28px}
 .rival{font-weight:700;line-height:1.2}
 .rival small{display:block;font-weight:400;color:var(--txt2);font-size:13px;margin-top:2px}
 .sets{display:block;font-weight:400;color:var(--txt2);font-size:12px;margin-top:2px}
-.pill{font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(233,238,250,.1);white-space:nowrap}
-.pill.g{color:var(--ok);background:rgba(123,224,171,.15)}
-.pill.p{color:var(--mal);background:rgba(255,154,165,.14)}
+.pill{font-weight:800;padding:5px 10px;border-radius:999px;background:var(--velo);white-space:nowrap}
+.pill.g{color:var(--ok);background:var(--ok-bg)}
+.pill.p{color:var(--mal);background:var(--mal-bg)}
 .prox .cuando{font-size:17px;font-weight:700}
 .prox .sub{font-size:14px;color:var(--txt2);margin-top:2px}
 .duelo{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin:12px 0;font-weight:700}
@@ -46,7 +48,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:8px 4px;text-align:center;border-top:1px solid var(--borde)}
 th{font-size:12px;color:var(--txt2);font-weight:600}
 td.n,th.n{text-align:left}
-tr.yo td{background:rgba(245,166,35,.15);font-weight:800}
+tr.yo td{background:var(--acento-bg);font-weight:800}
 td.pt{font-weight:800}
 .leyenda{font-size:12px;color:var(--txt2);margin-top:8px}
 .vacio{color:var(--txt2);text-align:center;padding:10px;margin:0}
@@ -60,7 +62,7 @@ td.pt{font-weight:800}
 
 .bloque{background:var(--card);border:1px solid var(--borde);border-radius:14px;padding:14px;margin-bottom:12px}
 .bloque h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
-.bloque h3 .contador{font-size:12px;background:rgba(233,238,250,.12);border-radius:999px;padding:2px 8px}
+.bloque h3 .contador{font-size:12px;background:var(--velo);border-radius:999px;padding:2px 8px}
 .bloque p{margin:2px 0 0;color:var(--txt2);font-size:13px}
 .bloque label{display:block;font-size:13px;color:var(--txt2);margin:10px 0 4px}
 .cab-bloque{display:flex;align-items:center;gap:10px;margin-bottom:6px}
@@ -71,9 +73,9 @@ td.pt{font-weight:800}
 .pequeno{padding:7px 12px;font-size:14px}
 .grande{padding:12px 18px;font-size:16px}
 .equipos{display:grid;gap:12px;margin-top:12px}
-.equipo{background:#0A1638;border:1px solid var(--borde);border-radius:12px;padding:12px}
+.equipo{background:var(--campo);border:1px solid var(--borde);border-radius:12px;padding:12px}
 .equipo-cab{display:flex;align-items:center;gap:8px;margin-bottom:4px}
-.equipo-cab .num{width:26px;height:26px;border-radius:50%;background:var(--acento);color:#0D1B45;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 26px}
+.equipo-cab .num{width:26px;height:26px;border-radius:50%;background:var(--acento);color:var(--sobre);font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 26px}
 .equipo-cab .titulo{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .equipo-cab .mini{padding:4px 9px;font-size:13px;border-radius:8px}
 .equipo .rejilla{grid-template-columns:1fr 1fr}
@@ -92,16 +94,16 @@ details.avanzado textarea{margin-top:10px}
 .cuadro-scroll{overflow:auto;max-height:72vh;border:1px solid var(--borde);border-radius:12px;background:var(--card)}
 table.cuadro{border-collapse:separate;border-spacing:0;font-size:12px;width:max-content}
 table.cuadro th,table.cuadro td{border-top:1px solid var(--borde);border-left:1px solid var(--borde);padding:6px 4px;text-align:center;min-width:76px;max-width:76px;height:50px;vertical-align:middle}
-table.cuadro thead th{position:sticky;top:0;z-index:2;background:#1A3170;font-size:11px;line-height:1.15;height:auto;padding:8px 4px;color:var(--txt2)}
-table.cuadro th.fila-n{position:sticky;left:0;z-index:1;background:#1A3170;text-align:left;min-width:140px;max-width:140px;font-size:12px;line-height:1.15;color:var(--txt);padding:6px 8px}
-table.cuadro thead th.esq{z-index:3;left:0;text-align:left;color:var(--txt2)}
-table.cuadro td.diag{background:repeating-linear-gradient(45deg,rgba(233,238,250,.05) 0 6px,transparent 6px 12px)}
+table.cuadro thead th{position:sticky;top:0;z-index:2;background:var(--cab);font-size:11px;line-height:1.15;height:auto;padding:8px 4px;color:var(--cab-txt)}
+table.cuadro th.fila-n{position:sticky;left:0;z-index:1;background:var(--cab);text-align:left;min-width:140px;max-width:140px;font-size:12px;line-height:1.15;color:var(--cab-txt);padding:6px 8px}
+table.cuadro thead th.esq{z-index:3;left:0;text-align:left;color:var(--cab-txt)}
+table.cuadro td.diag{background:repeating-linear-gradient(45deg,var(--velo2) 0 6px,transparent 6px 12px)}
 table.cuadro td.jug b{display:block;font-size:14px;font-weight:800}
 table.cuadro td.jug small{display:block;color:var(--txt2);font-size:10px;margin-top:2px}
 table.cuadro td.jug{min-width:92px;max-width:92px;height:auto;padding:6px 3px}
 table.cuadro td.jug .sets-c{display:block;font-size:10px;font-weight:600;color:var(--txt);line-height:1.3;margin-top:3px}
-table.cuadro td.jug.g{background:rgba(123,224,171,.14)}
-table.cuadro td.jug.p{background:rgba(255,154,165,.10)}
+table.cuadro td.jug.g{background:var(--ok-bg)}
+table.cuadro td.jug.p{background:var(--mal-bg)}
 table.cuadro td.pend{color:var(--txt2);font-size:10px}
 table.cuadro td.pend small{display:block}
 table.cuadro tr.yo th.fila-n{box-shadow:inset 3px 0 0 var(--acento)}
@@ -111,11 +113,24 @@ table.cuadro th.yo-h{color:var(--acento)}
 .leyenda-c i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 4px 0 8px}
 [hidden]{display:none!important}
 </style>
+<style>
+:root{color-scheme:dark;--bg:#0A1F13;--card:#123323;--campo:#081A10;--cab:#1E6835;--cab-txt:#F2F7F2;
+--head:#06150C;--head-txt:#F2F7F2;--txt:#EEF5EE;--txt2:#A9C7B2;--ok:#7BE0AB;--mal:#FF8A80;--aviso:#FFD866;
+--acento:#EDC200;--sobre:#1A1500;--borde:rgba(238,245,238,.12);--velo:rgba(238,245,238,.09);--velo2:rgba(238,245,238,.05);
+--ok-bg:rgba(123,224,171,.16);--mal-bg:rgba(225,30,38,.20);--acento-bg:rgba(237,194,0,.18)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#1E6835,#EDC200,#E11E26)}
+header{position:sticky}
+.logo{box-shadow:0 0 0 2px #EDC200}
+.tabs button[aria-selected="true"]{box-shadow:0 0 0 2px rgba(237,194,0,.35)}
+</style>
 </head>
 <body>
 <header>
   <div class="barra">
-    <h1 id="tituloClub">Nou Algemesí</h1>
+    <div class="marca">
+      <img class="logo" src="assets/logo.png" alt="Escudo del club">
+      <h1 id="tituloClub">Nou Algemesí</h1>
+    </div>
     <button type="button" id="btnConfig" aria-label="Configuración">⚙️ Configuración</button>
   </div>
 </header>
