@@ -88,13 +88,34 @@ details.avanzado textarea{margin-top:10px}
 .secundarias{display:flex;gap:8px;flex-wrap:wrap}
 .secundarias button{padding:7px 11px;font-size:14px}
 .estado{min-height:1.2em;margin:10px 0 0}
+
+.cuadro-scroll{overflow:auto;max-height:72vh;border:1px solid var(--borde);border-radius:12px;background:var(--card)}
+table.cuadro{border-collapse:separate;border-spacing:0;font-size:12px;width:max-content}
+table.cuadro th,table.cuadro td{border-top:1px solid var(--borde);border-left:1px solid var(--borde);padding:6px 4px;text-align:center;min-width:76px;max-width:76px;height:50px;vertical-align:middle}
+table.cuadro thead th{position:sticky;top:0;z-index:2;background:#1A3170;font-size:11px;line-height:1.15;height:auto;padding:8px 4px;color:var(--txt2)}
+table.cuadro th.fila-n{position:sticky;left:0;z-index:1;background:#1A3170;text-align:left;min-width:140px;max-width:140px;font-size:12px;line-height:1.15;color:var(--txt);padding:6px 8px}
+table.cuadro thead th.esq{z-index:3;left:0;text-align:left;color:var(--txt2)}
+table.cuadro td.diag{background:repeating-linear-gradient(45deg,rgba(233,238,250,.05) 0 6px,transparent 6px 12px)}
+table.cuadro td.jug b{display:block;font-size:14px;font-weight:800}
+table.cuadro td.jug small{display:block;color:var(--txt2);font-size:10px;margin-top:2px}
+table.cuadro td.jug{min-width:92px;max-width:92px;height:auto;padding:6px 3px}
+table.cuadro td.jug .sets-c{display:block;font-size:10px;font-weight:600;color:var(--txt);line-height:1.3;margin-top:3px}
+table.cuadro td.jug.g{background:rgba(123,224,171,.14)}
+table.cuadro td.jug.p{background:rgba(255,154,165,.10)}
+table.cuadro td.pend{color:var(--txt2);font-size:10px}
+table.cuadro td.pend small{display:block}
+table.cuadro tr.yo th.fila-n{box-shadow:inset 3px 0 0 var(--acento)}
+table.cuadro td.yo-c{box-shadow:inset 0 2px 0 var(--acento),inset 0 -2px 0 var(--acento)}
+table.cuadro th.yo-h{color:var(--acento)}
+.leyenda-c{font-size:12px;color:var(--txt2);margin:10px 2px 0;line-height:1.5}
+.leyenda-c i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin:0 4px 0 8px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 <header>
   <div class="barra">
-    <h1 id="tituloClub">Partidos y clasificación</h1>
+    <h1 id="tituloClub">Nou Algemesí</h1>
     <button type="button" id="btnConfig" aria-label="Configuración">⚙️ Configuración</button>
   </div>
 </header>
@@ -106,6 +127,7 @@ details.avanzado textarea{margin-top:10px}
     <div class="tabs" role="tablist">
       <button type="button" role="tab" id="tabPartidos" aria-selected="true" data-tab="partidos">Partidos</button>
       <button type="button" role="tab" id="tabClas" aria-selected="false" data-tab="clasificacion">Clasificación</button>
+      <button type="button" role="tab" id="tabCuadro" aria-selected="false" data-tab="cuadrante">Cuadrante</button>
     </div>
   </div>
 
@@ -144,7 +166,7 @@ details.avanzado textarea{margin-top:10px}
         <div class="rejilla">
           <div>
             <label for="cfgClub">Nombre del club</label>
-            <input id="cfgClub" type="text" maxlength="80" placeholder="Nou Vòlei Alzira">
+            <input id="cfgClub" type="text" maxlength="80" placeholder="Nou Algemesí">
           </div>
           <div>
             <label for="cfgHora">Hora de actualización</label>
@@ -207,6 +229,7 @@ details.avanzado textarea{margin-top:10px}
   const esc = v => String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const hoyIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const fechaD = s => new Date(s + "T12:00:00");
+  const norm = v => String(v || "").replace(/\s+/g, " ").trim().toUpperCase();
   const jugado = p => !!p.res || p.fecha < hoyIso();
   const gana = p => p.res ? (p.casa ? p.res.l > p.res.v : p.res.v > p.res.l) : null;
   const mapa = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
@@ -214,7 +237,7 @@ details.avanzado textarea{margin-top:10px}
   const guardar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
   let datos = null;
-  let tab = leer(CLAVE_TAB) === "clasificacion" ? "clasificacion" : "partidos";
+  let tab = ["partidos", "clasificacion", "cuadrante"].includes(leer(CLAVE_TAB)) ? leer(CLAVE_TAB) : "partidos";
 
   async function cargarDatos() {
     try {
@@ -225,7 +248,7 @@ details.avanzado textarea{margin-top:10px}
       $("contenido").innerHTML = `<div class="card"><p class="vacio error">No se han podido cargar los partidos. Inténtalo más tarde.</p></div>`;
       return;
     }
-    $("tituloClub").textContent = datos.club || "Partidos y clasificación";
+    $("tituloClub").textContent = datos.club || "Nou Algemesí";
     const eqs = datos.equipos || [];
     const sel = $("selEquipo");
     if (!eqs.length) { sel.innerHTML = `<option>Sin equipos</option>`; sel.disabled = true; $("contenido").innerHTML = `<div class="card"><p class="vacio">Todavía no hay equipos publicados.</p></div>`; return; }
@@ -293,13 +316,62 @@ details.avanzado textarea{margin-top:10px}
       <div class="leyenda">PG: ganados 3-0 o 3-1 (3 puntos) · PG(2): ganados 3-2 (2 puntos) · PP(1): perdidos 2-3 (1 punto) · PP: perdidos 0-3 o 1-3.</div></div>`;
   }
 
+  // ---------- Cuadrante ----------
+  function vistaCuadrante(eq) {
+    const liga = eq.liga || {};
+    const todos = liga.partidos || [];
+    if (!todos.length) return `<div class="card"><p class="vacio">Todavía no hay cuadrante publicado.</p></div>`;
+    const propio = norm(eq.nombrePdf || eq.nombre);
+    // Equipos en el orden de la clasificación; si no la hay, alfabético
+    const orden = (eq.clasificacion && eq.clasificacion.filas) ? eq.clasificacion.filas.map(f => f.nombre) : [];
+    const nombres = [...new Set(todos.flatMap(p => [p.local, p.visitante]))]
+      .sort((a, b) => { const ia = orden.indexOf(a), ib = orden.indexOf(b); return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib) || a.localeCompare(b); });
+    // Un partido por par (local, visitante): si hay repetido, se queda el que tiene resultado
+    const mapa = new Map();
+    todos.forEach(p => {
+      const k = p.local + "|" + p.visitante, previo = mapa.get(k);
+      if (!previo || (!previo.res && p.res)) mapa.set(k, p);
+    });
+    const etiqueta = n => esc(n.replace(/^NOU ALGEMES[IÍ]$/, "NOU ALGEMESÍ"));
+    const celda = (loc, vis) => {
+      if (loc === vis) return `<td class="diag"></td>`;
+      const p = mapa.get(loc + "|" + vis);
+      const esYo = loc === propio || vis === propio ? " yo-c" : "";
+      if (!p) return `<td class="pend${esYo}">·</td>`;
+      const f = fechaD(p.fecha);
+      const fechaTxt = `${f.getDate()}/${f.getMonth() + 1}`;
+      if (p.res) {
+        const ganaLocal = p.res.l > p.res.v;
+        const clase = (loc === propio ? (ganaLocal ? "g" : "p") : (vis === propio ? (ganaLocal ? "p" : "g") : ""));
+        return `<td class="jug ${clase}${esYo}" title="${esc(loc)} ${p.res.l}-${p.res.v} ${esc(vis)}${p.sets.length ? " (" + esc(p.sets.join(" / ")) + ")" : ""}">
+          <b>${p.res.l}-${p.res.v}</b>${p.sets.length ? `<span class="sets-c">${p.sets.map(x => esc(x).replace(/-/g, "\u2011")).join(" ")}</span>` : ""}<small>${fechaTxt}</small></td>`;
+      }
+      return `<td class="pend${esYo}" title="${esc(loc)} – ${esc(vis)}"><small>${fechaTxt}</small>${p.hora ? esc(p.hora) : ""}</td>`;
+    };
+    const cabecera = nombres.map(n => `<th class="${n === propio ? "yo-h" : ""}">${etiqueta(n)}</th>`).join("");
+    const filas = nombres.map(l => `<tr class="${l === propio ? "yo" : ""}">
+        <th class="fila-n">${etiqueta(l)}</th>${nombres.map(v => celda(l, v)).join("")}</tr>`).join("");
+    return `<div class="card">
+      <div class="et">${esc(liga.titulo || "Cuadrante de la liga")}</div>
+      <div class="cuadro-scroll"><table class="cuadro">
+        <thead><tr><th class="esq">Local ↓ / Visitante →</th>${cabecera}</tr></thead>
+        <tbody>${filas}</tbody>
+      </table></div>
+      <div class="leyenda-c">Cada fila es el equipo que juega en casa y cada columna el visitante. Se ve el resultado de los sets y la fecha del partido jugado; en los pendientes, la fecha y la hora.
+        <br><i style="background:rgba(123,224,171,.4)"></i>Victoria de nuestro equipo
+        <i style="background:rgba(255,154,165,.35)"></i>Derrota de nuestro equipo
+      </div>
+    </div>`;
+  }
+
   function pintar() {
     const eq = equipo();
     if (!eq) return;
     guardar(CLAVE_EQUIPO, eq.id);
     guardar(CLAVE_TAB, tab);
     pintarTabs();
-    $("contenido").innerHTML = tab === "clasificacion" ? vistaClasificacion(eq) : vistaPartidos(eq);
+    const vistas = { partidos: vistaPartidos, clasificacion: vistaClasificacion, cuadrante: vistaCuadrante };
+    $("contenido").innerHTML = (vistas[tab] || vistaPartidos)(eq);
   }
 
   document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; pintar(); }));
@@ -464,7 +536,7 @@ details.avanzado textarea{margin-top:10px}
         <div class="rejilla">
           <div>
             <label>Nombre para el club</label>
-            <input data-campo="nombre" value="${esc(e.nombre)}" placeholder="Nou Vòlei Alzira Infantil" maxlength="80">
+            <input data-campo="nombre" value="${esc(e.nombre)}" placeholder="Nou Algemesí Infantil" maxlength="80">
           </div>
           <div>
             <label>Categoría</label>
