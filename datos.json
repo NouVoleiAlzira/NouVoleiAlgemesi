@@ -1,0 +1,470 @@
+{
+  "club": "Nou Vòlei Alzira",
+  "actualizado": "2026-12-24T08:56+00:00",
+  "dia": "2026-12-24",
+  "avisos": [],
+  "equipos": [
+    {
+      "id": "nou-algemesi-senior-femeni-senior",
+      "nombre": "Nou Algemesi Senior Femeni",
+      "categoria": "Senior",
+      "partidos": [
+        {
+          "jornada": "1",
+          "fecha": "2026-10-04",
+          "hora": "11:00",
+          "local": "VOLEY QUART",
+          "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+          "casa": false,
+          "rival": "VOLEY QUART",
+          "res": {
+            "l": 3,
+            "v": 0
+          },
+          "sets": [
+            "25-8",
+            "25-19",
+            "25-12"
+          ],
+          "campo": "PAB.MUN. QUART POBLET"
+        },
+        {
+          "jornada": "3",
+          "fecha": "2026-10-25",
+          "hora": "17:00",
+          "local": "CV CAMP DE TURIA",
+          "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+          "casa": false,
+          "rival": "CV CAMP DE TURIA",
+          "res": {
+            "l": 3,
+            "v": 1
+          },
+          "sets": [
+            "25-16",
+            "24-26",
+            "25-18",
+            "25-16"
+          ],
+          "campo": "POLIDEPORTIVO L,ELIANA"
+        },
+        {
+          "jornada": "4",
+          "fecha": "2026-10-31",
+          "hora": "16:00",
+          "local": "VISCOCONFORT NOU ALGEMESÍ",
+          "visitante": "CV PICASSENT",
+          "casa": true,
+          "rival": "CV PICASSENT",
+          "res": {
+            "l": 0,
+            "v": 3
+          },
+          "sets": [
+            "13-25",
+            "12-25",
+            "17-25"
+          ],
+          "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+        },
+        {
+          "jornada": "5",
+          "fecha": "2026-11-04",
+          "hora": "20:00",
+          "local": "PED CHESTE",
+          "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+          "casa": false,
+          "rival": "PED CHESTE",
+          "res": {
+            "l": 3,
+            "v": 0
+          },
+          "sets": [
+            "25-7",
+            "25-13",
+            "25-9"
+          ],
+          "campo": "C.E. CHESTE"
+        },
+        {
+          "jornada": "6",
+          "fecha": "2026-11-14",
+          "hora": "18:00",
+          "local": "VISCOCONFORT NOU ALGEMESÍ",
+          "visitante": "CV MEDITERRÁNEO",
+          "casa": true,
+          "rival": "CV MEDITERRÁNEO",
+          "res": {
+            "l": 0,
+            "v": 3
+          },
+          "sets": [
+            "18-25",
+            "18-25",
+            "16-25"
+          ],
+          "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+        },
+        {
+          "jornada": "8",
+          "fecha": "2026-11-28",
+          "hora": "16:00",
+          "local": "VISCOCONFORT NOU ALGEMESÍ",
+          "visitante": "BLU VOLLEY MAS CAMARENA",
+          "casa": true,
+          "rival": "BLU VOLLEY MAS CAMARENA",
+          "res": {
+            "l": 3,
+            "v": 2
+          },
+          "sets": [
+            "17-25",
+            "25-21",
+            "21-25",
+            "25-21",
+            "16-14"
+          ],
+          "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+        },
+        {
+          "jornada": "9",
+          "fecha": "2026-12-13",
+          "hora": "12:30",
+          "local": "VISCOCONFORT NOU ALGEMESÍ",
+          "visitante": "CV ALTAMIRA VLC DANA",
+          "casa": true,
+          "rival": "CV ALTAMIRA VLC DANA",
+          "res": {
+            "l": 0,
+            "v": 3
+          },
+          "sets": [
+            "8-25",
+            "18-25",
+            "11-25"
+          ],
+          "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+        },
+        {
+          "jornada": "10",
+          "fecha": "2026-12-20",
+          "hora": "12:30",
+          "local": "CV VINARÒS",
+          "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+          "casa": false,
+          "rival": "CV VINARÒS",
+          "res": {
+            "l": 3,
+            "v": 0
+          },
+          "sets": [
+            "25-14",
+            "25-20",
+            "25-10"
+          ],
+          "campo": "PAB.MUN. VINARÒS"
+        },
+        {
+          "jornada": "2",
+          "fecha": "2026-12-23",
+          "hora": "19:00",
+          "local": "VISCOCONFORT NOU ALGEMESÍ",
+          "visitante": "CV CID CAMPEADOR - A",
+          "casa": true,
+          "rival": "CV CID CAMPEADOR - A",
+          "res": {
+            "l": 0,
+            "v": 3
+          },
+          "sets": [
+            "13-25",
+            "8-25",
+            "23-25"
+          ],
+          "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+        },
+        {
+          "jornada": "11",
+          "fecha": "2027-01-09",
+          "hora": "16:00",
+          "local": "VISCOCONFORT NOU ALGEMESÍ",
+          "visitante": "ORBOLUX CVTORRENT",
+          "casa": true,
+          "rival": "ORBOLUX CVTORRENT",
+          "res": null,
+          "sets": [],
+          "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+        },
+        {
+          "jornada": "7",
+          "fecha": "2027-01-10",
+          "hora": "18:00",
+          "local": "CV CATARROJA HIDRA",
+          "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+          "casa": false,
+          "rival": "CV CATARROJA HIDRA",
+          "res": null,
+          "sets": [],
+          "campo": "PAV. COLEGIO LARRODÉ (CATARROJA)"
+        },
+        {
+          "jornada": "12",
+          "fecha": "2027-01-16",
+          "hora": "16:00",
+          "local": "VISCOCONFORT NOU ALGEMESÍ",
+          "visitante": "VOLEY QUART",
+          "casa": true,
+          "rival": "VOLEY QUART",
+          "res": null,
+          "sets": [],
+          "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+        },
+        {
+          "jornada": "13",
+          "fecha": "2027-01-23",
+          "hora": "18:00",
+          "local": "CV CID CAMPEADOR - A",
+          "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+          "casa": false,
+          "rival": "CV CID CAMPEADOR - A",
+          "res": null,
+          "sets": [],
+          "campo": "P.E. RAMIRO JOVER (VAL)"
+        },
+        {
+          "jornada": "14",
+          "fecha": "2027-01-30",
+          "hora": "16:00",
+          "local": "VISCOCONFORT NOU ALGEMESÍ",
+          "visitante": "CV CAMP DE TURIA",
+          "casa": true,
+          "rival": "CV CAMP DE TURIA",
+          "res": null,
+          "sets": [],
+          "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+        },
+        {
+          "jornada": "16",
+          "fecha": "2027-01-30",
+          "hora": "16:00",
+          "local": "VISCOCONFORT NOU ALGEMESÍ",
+          "visitante": "PED CHESTE",
+          "casa": true,
+          "rival": "PED CHESTE",
+          "res": null,
+          "sets": [],
+          "campo": "C.E. CHESTE"
+        },
+        {
+          "jornada": "15",
+          "fecha": "2027-02-13",
+          "hora": "18:00",
+          "local": "CV PICASSENT",
+          "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+          "casa": false,
+          "rival": "CV PICASSENT",
+          "res": null,
+          "sets": [],
+          "campo": "GIMNASIO POLID. MUN. PICASSENT"
+        },
+        {
+          "jornada": "17",
+          "fecha": "2027-02-27",
+          "hora": "19:00",
+          "local": "CV MEDITERRÁNEO",
+          "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+          "casa": false,
+          "rival": "CV MEDITERRÁNEO",
+          "res": null,
+          "sets": [],
+          "campo": "PAB. PABLO HERRERA (PISTA CASTELLON) (P.1)"
+        },
+        {
+          "jornada": "18",
+          "fecha": "2027-03-06",
+          "hora": "18:00",
+          "local": "VISCOCONFORT NOU ALGEMESÍ",
+          "visitante": "CV CATARROJA HIDRA",
+          "casa": true,
+          "rival": "CV CATARROJA HIDRA",
+          "res": null,
+          "sets": [],
+          "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+        },
+        {
+          "jornada": "19",
+          "fecha": "2027-03-14",
+          "hora": "12:00",
+          "local": "BLU VOLLEY MAS CAMARENA",
+          "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+          "casa": false,
+          "rival": "BLU VOLLEY MAS CAMARENA",
+          "res": null,
+          "sets": [],
+          "campo": "RESORT MAS CAMARENA (PISTA 2)"
+        },
+        {
+          "jornada": "20",
+          "fecha": "2027-03-21",
+          "hora": "12:00",
+          "local": "CV ALTAMIRA VLC DANA",
+          "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+          "casa": false,
+          "rival": "CV ALTAMIRA VLC DANA",
+          "res": null,
+          "sets": [],
+          "campo": "PAB. DE LA FUENSANTA (P.CENTRAL) (VALENCIA)"
+        },
+        {
+          "jornada": "21",
+          "fecha": "2027-04-10",
+          "hora": "16:00",
+          "local": "VISCOCONFORT NOU ALGEMESÍ",
+          "visitante": "CV VINARÒS",
+          "casa": true,
+          "rival": "CV VINARÒS",
+          "res": null,
+          "sets": [],
+          "campo": "PAV. 9 OCTUBRE (ALGEMESÍ)"
+        },
+        {
+          "jornada": "22",
+          "fecha": "2027-04-17",
+          "hora": "17:30",
+          "local": "ORBOLUX CVTORRENT",
+          "visitante": "VISCOCONFORT NOU ALGEMESÍ",
+          "casa": false,
+          "rival": "ORBOLUX CVTORRENT",
+          "res": null,
+          "sets": [],
+          "campo": "C.E. TOLL L,ALBERCA (TORRENT) PISTA 1"
+        }
+      ],
+      "clasificacion": {
+        "filas": [
+          {
+            "pos": 1,
+            "nombre": "CV ALTAMIRA VLC DANA",
+            "pj": 10,
+            "pg3": 9,
+            "pg2": 0,
+            "pp1": 1,
+            "pp0": 0,
+            "pts": 28,
+            "propio": false
+          },
+          {
+            "pos": 2,
+            "nombre": "PED CHESTE",
+            "pj": 9,
+            "pg3": 7,
+            "pg2": 1,
+            "pp1": 0,
+            "pp0": 1,
+            "pts": 23,
+            "propio": false
+          },
+          {
+            "pos": 3,
+            "nombre": "ORBOLUX CVTORRENT",
+            "pj": 9,
+            "pg3": 6,
+            "pg2": 1,
+            "pp1": 0,
+            "pp0": 2,
+            "pts": 20,
+            "propio": false
+          },
+          {
+            "pos": 4,
+            "nombre": "VOLEY QUART",
+            "pj": 10,
+            "pg3": 6,
+            "pg2": 0,
+            "pp1": 1,
+            "pp0": 3,
+            "pts": 19,
+            "propio": false
+          },
+          {
+            "pos": 5,
+            "nombre": "CV VINARÒS",
+            "pj": 8,
+            "pg3": 5,
+            "pg2": 1,
+            "pp1": 1,
+            "pp0": 1,
+            "pts": 18,
+            "propio": false
+          },
+          {
+            "pos": 6,
+            "nombre": "CV MEDITERRÁNEO",
+            "pj": 9,
+            "pg3": 5,
+            "pg2": 0,
+            "pp1": 0,
+            "pp0": 4,
+            "pts": 15,
+            "propio": false
+          },
+          {
+            "pos": 7,
+            "nombre": "CV CID CAMPEADOR - A",
+            "pj": 7,
+            "pg3": 3,
+            "pg2": 0,
+            "pp1": 1,
+            "pp0": 3,
+            "pts": 10,
+            "propio": false
+          },
+          {
+            "pos": 8,
+            "nombre": "CV CATARROJA HIDRA",
+            "pj": 9,
+            "pg3": 3,
+            "pg2": 0,
+            "pp1": 0,
+            "pp0": 6,
+            "pts": 9,
+            "propio": false
+          },
+          {
+            "pos": 9,
+            "nombre": "CV PICASSENT",
+            "pj": 8,
+            "pg3": 2,
+            "pg2": 1,
+            "pp1": 0,
+            "pp0": 5,
+            "pts": 8,
+            "propio": false
+          },
+          {
+            "pos": 10,
+            "nombre": "CV CAMP DE TURIA",
+            "pj": 9,
+            "pg3": 2,
+            "pg2": 0,
+            "pp1": 0,
+            "pp0": 7,
+            "pts": 6,
+            "propio": false
+          },
+          {
+            "pos": 11,
+            "nombre": "VISCOCONFORT NOU ALGEMESÍ",
+            "pj": 9,
+            "pg3": 0,
+            "pg2": 1,
+            "pp1": 0,
+            "pp0": 8,
+            "pts": 2,
+            "propio": true
+          }
+        ]
+      }
+    }
+  ]
+}
